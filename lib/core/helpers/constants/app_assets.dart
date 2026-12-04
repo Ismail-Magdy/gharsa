@@ -5,7 +5,7 @@ abstract class AppAssets {
   static const String splashSvgsPath = "assets/svgs/splash";
 
   // Splash Assets
-  static const String splashLogo = "$imagesPath/splash_logo.png";
+  static const String splashLogo = "$imagesPath/splash/splash_logo.png";
   static const String splashFlower1 = "$splashSvgsPath/flower_one.svg";
   static const String splashFlower2 = "$splashSvgsPath/flower_two.svg";
   static const String splashFlower3 = "$splashSvgsPath/flower_three.svg";
