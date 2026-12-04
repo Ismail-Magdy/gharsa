@@ -2,13 +2,14 @@ import "package:flutter/material.dart";
 
 abstract class AppColors {
   // Primary & Secondary required by base widgets and specs
-  static const Color primaryColor = Color(0xFF4CAF50);
-  static const Color secondaryColor = Color(0xFF81C784);
+  static const Color primaryColor = Color(0xFF4B8E4B);
+  static const Color secondaryColor = Color(0xFF4B8E4B);
 
   // Synonyms and variations
   static const Color primary = primaryColor;
   static const Color primaryLight = Color(0xFF81C784);
   static const Color primaryDark = Color(0xFF388E3C);
+  static const Color splashGradientBottom = Color(0xFFCDE3CD);
 
   // Neutral
   static const Color white = Color(0xFFFFFFFF);

@@ -6,8 +6,9 @@ import "package:gharsa/core/theming/app_fonts.dart";
 
 class Gharsa extends StatelessWidget {
   final String? initialRoute;
+  final AppRouter appRouter;
 
-  const Gharsa({super.key, this.initialRoute});
+  const Gharsa({super.key, this.initialRoute, required this.appRouter});
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +22,11 @@ class Gharsa extends StatelessWidget {
       builder: (context, child) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: MaterialApp(
-          navigatorKey: AppRouter.navigatorKey,
           title: AppConstants.appName,
           debugShowCheckedModeBanner: false,
           theme: ThemeData(fontFamily: AppFonts.cairo),
           initialRoute: initialRoute,
-          onGenerateRoute: AppRouter().onGenerateRoute,
+          onGenerateRoute: appRouter.onGenerateRoute,
         ),
       ),
     );

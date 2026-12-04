@@ -4,6 +4,7 @@ import "package:flutter_dotenv/flutter_dotenv.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gharsa/core/di/dependency_injection.dart";
 import "package:gharsa/core/helpers/shared_reference_helpers/session_helper.dart";
+import "package:gharsa/core/routing/app_router.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/gharsa.dart";
 
@@ -35,5 +36,5 @@ void main() async {
     initialRoute = Routes.loginScreen;
   }
 
-  runApp(Gharsa(initialRoute: initialRoute));
+  runApp(Gharsa(initialRoute: initialRoute, appRouter: AppRouter()));
 }
