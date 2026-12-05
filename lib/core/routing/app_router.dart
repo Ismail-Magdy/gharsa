@@ -2,7 +2,8 @@ import "package:flutter/material.dart";
 
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/unknown_route_screen.dart";
-import "package:gharsa/features/splash/presentation/screens/splash_screen.dart";
+import "package:gharsa/features/on_boarding/screens/on_boarding_screen.dart";
+import "package:gharsa/features/splash/screens/splash_screen.dart";
 
 class AppRouter {
   static final GlobalKey<NavigatorState> navigatorKey =
@@ -13,6 +14,10 @@ class AppRouter {
       /// Splash Screen
       case Routes.splashScreen:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
+
+      /// Onboarding Screen
+      case Routes.onboardingScreen:
+        return MaterialPageRoute(builder: (_) => const OnBoardingScreen());
 
       /// Unknown Route Screen
       case Routes.unknownRouteScreen:

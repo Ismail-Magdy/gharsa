@@ -9,6 +9,7 @@ abstract class AppColors {
   static const Color primary = primaryColor;
   static const Color primaryLight = Color(0xFF81C784);
   static const Color primaryDark = Color(0xFF388E3C);
+  static const Color darkForestGreen = Color(0xFF0B2E13);
   static const Color splashGradientBottom = Color(0xFFCDE3CD);
 
   // Neutral

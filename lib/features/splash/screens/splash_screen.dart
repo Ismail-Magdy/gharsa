@@ -5,7 +5,7 @@ import "package:gharsa/core/helpers/extensions/navigation_extension.dart";
 import "package:gharsa/core/helpers/shared_reference_helpers/session_helper.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/theming/app_colors.dart";
-import "package:gharsa/features/splash/presentation/widgets/splash_flowers_layer.dart";
+import "package:gharsa/features/splash/widgets/splash_flowers_layer.dart";
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

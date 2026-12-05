@@ -73,6 +73,8 @@ flutter:
   assets:
     - .env
     - assets/images/
+    - assets/images/splash/
+    - assets/images/on_boarding/
     - assets/icons/
     - assets/svgs/
     - assets/svgs/splash/
