@@ -3,6 +3,7 @@ abstract class AppAssets {
   static const String iconsPath = "assets/icons";
   static const String lottiesPath = "assets/lotties";
   static const String splashSvgsPath = "assets/svgs/splash";
+  static const String onBoardingImagesPath = "$imagesPath/on_boarding";
 
   // Splash Assets
   static const String splashLogo = "$imagesPath/splash/splash_logo.png";
@@ -15,4 +16,12 @@ abstract class AppAssets {
   static const String splashFlower7 = "$splashSvgsPath/flower_seven.svg";
   static const String splashFlower8 = "$splashSvgsPath/flower_eight.svg";
   static const String splashFlower9 = "$splashSvgsPath/flower_nine.svg";
+
+  // Onboarding Assets
+  static const String onBoardingOne =
+      "$onBoardingImagesPath/on_boarding_one.png";
+  static const String onBoardingTwo =
+      "$onBoardingImagesPath/on_boarding_two.png";
+  static const String onBoardingThree =
+      "$onBoardingImagesPath/on_boarding_three.png";
 }
