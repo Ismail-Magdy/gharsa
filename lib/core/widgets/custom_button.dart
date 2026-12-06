@@ -13,6 +13,7 @@ class CustomButton extends StatelessWidget {
     this.color,
     this.textColor,
     this.borderRadius,
+    this.borderColor,
     this.isLoading = false,
   });
 
@@ -27,6 +28,7 @@ class CustomButton extends StatelessWidget {
   final Color? color;
   final Color? textColor;
   final double? borderRadius;
+  final Color? borderColor;
 
   /// Shows a small indicator and disables the button while true.
   final bool isLoading;
@@ -45,6 +47,9 @@ class CustomButton extends StatelessWidget {
       highlightElevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: .circular(borderRadius ?? 14.r),
+        side: borderColor != null
+            ? BorderSide(color: borderColor!, width: 1.2)
+            : .none,
       ),
       child: isLoading
           ? const CupertinoActivityIndicator(color: Colors.white)
