@@ -36,7 +36,7 @@ class AuthEntryScreen extends StatelessWidget {
               ),
               verticalSpace(20),
               CustomButton(
-                text: "اشتراك",
+                text: "إشتراك",
                 onPressed: () => context.pushNamed(Routes.signupScreen),
                 color: AppColors.white,
                 textColor: AppColors.primaryColor,

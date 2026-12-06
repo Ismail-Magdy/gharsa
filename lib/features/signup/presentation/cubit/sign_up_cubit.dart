@@ -25,8 +25,9 @@ class SignUpCubit extends Cubit<SignUpState> {
 
   String _mapFailureToMessage(Failure failure) {
     return switch (failure) {
-      NetworkFailure() => "لا يوجد اتصال بالإنترنت، يرجى التحقق والمحاولة مرة أخرى",
-      TimeoutFailure() => "انتهت مهلة الاتصال بالخادم، يرجى المحاولة مرة أخرى",
+      NetworkFailure() =>
+        "لا يوجد إتصال بالإنترنت، يرجى التحقق والمحاولة مرة أخرى",
+      TimeoutFailure() => "إنتهت مهلة الاتصال بالخادم، يرجى المحاولة مرة أخرى",
       ServerFailure(:final message) =>
         message.isNotEmpty ? message : "حدث خطأ أثناء إنشاء الحساب",
       UnauthorizedFailure() => "بيانات غير مصرح بها",

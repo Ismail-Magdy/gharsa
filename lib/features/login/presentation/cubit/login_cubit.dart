@@ -36,8 +36,9 @@ class LoginCubit extends Cubit<LoginState> {
 
   String _mapFailureToMessage(Failure failure) {
     return switch (failure) {
-      NetworkFailure() => "لا يوجد اتصال بالإنترنت، يرجى التحقق والمحاولة مرة أخرى",
-      TimeoutFailure() => "انتهت مهلة الاتصال بالخادم، يرجى المحاولة مرة أخرى",
+      NetworkFailure() =>
+        "لا يوجد إتصال بالإنترنت، يرجى التحقق والمحاولة مرة أخرى",
+      TimeoutFailure() => "إنتهت مهلة الاتصال بالخادم، يرجى المحاولة مرة أخرى",
       UnauthorizedFailure() => "البريد الإلكتروني أو كلمة المرور غير صحيحة",
       ServerFailure(:final message) =>
         message.isNotEmpty ? message : "حدث خطأ أثناء تسجيل الدخول",

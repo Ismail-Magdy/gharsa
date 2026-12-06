@@ -36,12 +36,12 @@ class _LoginFormState extends State<LoginForm> {
 
     FocusScope.of(context).unfocus();
     context.read<LoginCubit>().login(
-          LoginParams(
-            email: _emailController.text.trim(),
-            password: _passwordController.text,
-            rememberMe: _rememberMe,
-          ),
-        );
+      LoginParams(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+        rememberMe: _rememberMe,
+      ),
+    );
   }
 
   @override
@@ -52,7 +52,7 @@ class _LoginFormState extends State<LoginForm> {
         children: [
           CustomTextFormField(
             controller: _emailController,
-            hintText: "البريد الالكتروني",
+            hintText: "البريد الإلكتروني",
             fieldType: .email,
           ),
           verticalSpace(14),
@@ -76,6 +76,14 @@ class _LoginFormState extends State<LoginForm> {
                     child: Checkbox(
                       value: _rememberMe,
                       activeColor: AppColors.primaryColor,
+                      checkColor: AppColors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: .circular(5.r),
+                      ),
+                      side: BorderSide(
+                        color: AppColors.primaryColor.withValues(alpha: 0.6),
+                        width: 1.4,
+                      ),
                       onChanged: (value) {
                         setState(() {
                           _rememberMe = value ?? false;
@@ -86,15 +94,13 @@ class _LoginFormState extends State<LoginForm> {
                   horizontalSpace(6),
                   GestureDetector(
                     onTap: () {
-                      setState(() {
-                        _rememberMe = !_rememberMe;
-                      });
+                      setState(() => _rememberMe = !_rememberMe);
                     },
                     child: Text(
                       "تذكرني",
                       style: TextStyle(
                         fontFamily: AppFonts.cairo,
-                        fontSize: 13.sp,
+                        fontSize: 14.sp,
                         fontWeight: FontWeightHelper.medium,
                         color: AppColors.darkGrey,
                       ),
@@ -114,7 +120,7 @@ class _LoginFormState extends State<LoginForm> {
                   "نسيت كلمة المرور؟",
                   style: TextStyle(
                     fontFamily: AppFonts.cairo,
-                    fontSize: 13.sp,
+                    fontSize: 14.sp,
                     fontWeight: FontWeightHelper.medium,
                     color: AppColors.linkBlue,
                   ),

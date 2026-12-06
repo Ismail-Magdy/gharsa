@@ -4,8 +4,8 @@ import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gharsa/core/helpers/constants/app_regex.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 
-/// Defines the type of the input field.
-/// This controls validation, keyboard type, and password behavior.
+/// Defines the type of the input field
+/// This controls validation, keyboard type, and password behavior
 enum FieldType {
   firstName,
   lastName,
@@ -18,34 +18,34 @@ enum FieldType {
 }
 
 class CustomTextFormField extends StatefulWidget {
-  /// Controller used to manage the input text.
+  /// Controller used to manage the input text
   final TextEditingController controller;
 
-  /// Hint text displayed inside the field.
+  /// Hint text displayed inside the field
   final String hintText;
 
-  /// Defines the field behavior.
+  /// Defines the field behavior
   final FieldType fieldType;
 
-  /// Optional icon displayed at the start of the field.
+  /// Optional icon displayed at the start of the field
   final IconData? prefixIcon;
 
-  /// Optional custom validator if you want to override default validation.
+  /// Optional custom validator if you want to override default validation
   final String? Function(String?)? validator;
 
-  /// Called whenever the text changes.
+  /// Called whenever the text changes
   final void Function(String)? onChanged;
 
-  /// Keyboard type override (optional).
+  /// Keyboard type override (optional)
   final TextInputType? keyboardType;
 
-  /// Maximum number of characters allowed.
+  /// Maximum number of characters allowed
   final int? maxLength;
 
-  /// Input formatters (useful for phone numbers, digits, etc).
+  /// Input formatters (useful for phone numbers, digits, etc)
   final List<TextInputFormatter>? inputFormatters;
 
-  /// Controls auto validation behavior.
+  /// Controls auto validation behavior
   final AutovalidateMode autovalidateMode;
 
   const CustomTextFormField({
@@ -67,7 +67,7 @@ class CustomTextFormField extends StatefulWidget {
 }
 
 class _CustomTextFormFieldState extends State<CustomTextFormField> {
-  /// Controls password visibility for password fields.
+  /// Controls password visibility for password fields
   late bool obscureText;
 
   @override
@@ -85,24 +85,24 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
   void initState() {
     super.initState();
 
-    /// Initialize password visibility only if the field is a password.
+    /// Initialize password visibility only if the field is a password
     obscureText = widget.fieldType == .password;
   }
 
-  /// Default validation logic based on field type.
+  /// Default validation logic based on field type
   String? _defaultValidator(String? value) {
     final trimmedValue = value?.trim() ?? "";
 
     switch (widget.fieldType) {
       case .firstName:
         if (trimmedValue.isEmpty) {
-          return "برجاء إدخال الاسم الأول";
+          return "برجاء إدخال الإسم الأول";
         }
         break;
 
       case .lastName:
         if (trimmedValue.isEmpty) {
-          return "برجاء إدخال اسم العائلة";
+          return "برجاء إدخال إسم العائلة";
         }
         break;
 
@@ -115,7 +115,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
       case .userName:
         if (trimmedValue.isEmpty) {
-          return "برجاء إدخال اسم المستخدم";
+          return "برجاء إدخال إسم المستخدم";
         }
 
         break;
@@ -148,7 +148,7 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
     return null;
   }
 
-  /// Returns keyboard type based on field type.
+  /// Returns keyboard type based on field type
   TextInputType _getKeyboardType() {
     if (widget.keyboardType != null) {
       return widget.keyboardType!;
@@ -171,79 +171,85 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: widget.controller,
-
-      /// Use custom validator if provided, otherwise fallback to default validator.
-      validator: widget.validator ?? _defaultValidator,
-
-      /// Triggered whenever the user types.
-      onChanged: widget.onChanged,
-
-      /// Keyboard type configuration.
-      keyboardType: _getKeyboardType(),
-
-      /// Optional max length constraint.
-      maxLength: widget.maxLength,
-
-      /// Input formatters support.
-      inputFormatters: widget.inputFormatters,
-
-      /// Hide text only for password fields.
-      obscureText: obscureText,
-
-      /// Controls when validation runs.
-      autovalidateMode: widget.autovalidateMode,
-
-      /// Text style inside the field.
-      style: TextStyle(color: AppColors.primaryColor, fontSize: 14.sp),
-
-      textAlign: .right,
+    return Directionality(
       textDirection: .rtl,
+      child: TextFormField(
+        controller: widget.controller,
 
-      ///
-      decoration: InputDecoration(
-        hintText: widget.hintText,
+        /// Use custom validator if provided, otherwise fallback to default validator
+        validator: widget.validator ?? _defaultValidator,
 
-        hintStyle: const TextStyle(color: Color(0x7F4A628A)),
+        /// Triggered whenever the user types
+        onChanged: widget.onChanged,
 
-        /// Optional prefix icon.
-        prefixIcon: widget.prefixIcon != null
-            ? Icon(widget.prefixIcon, color: Colors.grey)
-            : null,
+        /// Keyboard type configuration
+        keyboardType: _getKeyboardType(),
 
-        filled: true,
-        fillColor: Colors.grey.withValues(alpha: 0.08),
-        //
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
+        /// Optional max length constraint
+        maxLength: widget.maxLength,
+
+        /// Input formatters support
+        inputFormatters: widget.inputFormatters,
+
+        /// Hide text only for password fields
+        obscureText: obscureText,
+
+        /// Controls when validation runs
+        autovalidateMode: widget.autovalidateMode,
+
+        /// Text style inside the field
+        style: TextStyle(color: AppColors.primaryColor, fontSize: 14.sp),
+
+        textAlign: .right,
+        textDirection: .rtl,
+
+        ///
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+
+          hintStyle: TextStyle(
+            color: AppColors.darkGrey.withValues(alpha: 0.78),
+            fontSize: 14.sp,
+          ),
+
+          /// Optional prefix icon
+          prefixIcon: widget.prefixIcon != null
+              ? Icon(widget.prefixIcon, color: AppColors.grey)
+              : null,
+
+          filled: true,
+          fillColor: AppColors.grey.withValues(alpha: 0.08),
+          //
+          border: OutlineInputBorder(
+            borderRadius: .circular(14),
+            borderSide: .none,
+          ),
+          //
+          errorBorder: OutlineInputBorder(
+            borderRadius: .circular(14),
+            borderSide: const BorderSide(color: Colors.red, width: 1.5),
+          ),
+          //
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: .circular(14),
+            borderSide: const BorderSide(color: Colors.redAccent, width: 2),
+          ),
+
+          /// Password visibility toggle button.
+          suffixIcon: widget.fieldType == .password
+              ? IconButton(
+                  onPressed: () {
+                    setState(() {
+                      obscureText = !obscureText;
+                    });
+                  },
+                  icon: Icon(
+                    obscureText ? Icons.visibility_off : Icons.visibility,
+                    color: Colors.grey,
+                  ),
+                )
+              : null,
         ),
-        //
-        errorBorder: OutlineInputBorder(
-          borderRadius: .circular(14),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
-        ),
-        //
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: .circular(14),
-          borderSide: const BorderSide(color: Colors.redAccent, width: 2),
-        ),
-
-        /// Password visibility toggle button.
-        suffixIcon: widget.fieldType == .password
-            ? IconButton(
-                onPressed: () {
-                  setState(() {
-                    obscureText = !obscureText;
-                  });
-                },
-                icon: Icon(
-                  obscureText ? Icons.visibility_off : Icons.visibility,
-                  color: Colors.grey,
-                ),
-              )
-            : null,
       ),
     );
   }

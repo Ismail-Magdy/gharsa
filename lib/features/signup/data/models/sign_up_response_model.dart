@@ -23,10 +23,7 @@ class SignUpResponseModel {
   Map<String, dynamic> toJson() {
     return {
       "message": message,
-      "user": {
-        "email": email,
-        "displayName": displayName,
-      },
+      "user": {"email": email, "displayName": displayName},
     };
   }
 
