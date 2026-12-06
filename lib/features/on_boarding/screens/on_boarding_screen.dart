@@ -65,7 +65,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
 
     await SessionHelper.setHasSeenOnboarding();
     if (mounted) {
-      context.pushNamedAndRemoveAll(Routes.loginScreen);
+      context.pushNamedAndRemoveAll(Routes.authEntryScreen);
     }
   }
 

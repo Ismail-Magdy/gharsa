@@ -48,7 +48,7 @@ class _SplashScreenState extends State<SplashScreen>
   void _onAnimationStatusChanged(AnimationStatus status) {
     if (status == .completed && mounted) {
       final targetRoute = SessionHelper.hasSeenOnboarding
-          ? Routes.loginScreen
+          ? Routes.authEntryScreen
           : Routes.onboardingScreen;
       context.pushReplacementNamed(targetRoute);
     }

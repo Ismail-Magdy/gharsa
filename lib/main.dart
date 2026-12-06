@@ -33,7 +33,7 @@ void main() async {
   } else if (!SessionHelper.hasSeenOnboarding) {
     initialRoute = Routes.splashScreen;
   } else {
-    initialRoute = Routes.loginScreen;
+    initialRoute = Routes.authEntryScreen;
   }
 
   runApp(Gharsa(initialRoute: initialRoute, appRouter: AppRouter()));
