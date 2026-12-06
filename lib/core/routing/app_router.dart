@@ -1,9 +1,15 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 
+import "package:gharsa/core/di/dependency_injection.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/unknown_route_screen.dart";
+import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
+import "package:gharsa/features/login/presentation/screens/login_screen.dart";
 import "package:gharsa/features/on_boarding/screens/auth_entry_screen.dart";
 import "package:gharsa/features/on_boarding/screens/on_boarding_screen.dart";
+import "package:gharsa/features/signup/presentation/cubit/sign_up_cubit.dart";
+import "package:gharsa/features/signup/presentation/screens/sign_up_screen.dart";
 import "package:gharsa/features/splash/screens/splash_screen.dart";
 
 class AppRouter {
@@ -23,6 +29,24 @@ class AppRouter {
       /// Auth Entry Screen
       case Routes.authEntryScreen:
         return MaterialPageRoute(builder: (_) => const AuthEntryScreen());
+
+      /// Login Screen
+      case Routes.loginScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<LoginCubit>(),
+            child: const LoginScreen(),
+          ),
+        );
+
+      /// Sign Up Screen
+      case Routes.signupScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<SignUpCubit>(),
+            child: const SignUpScreen(),
+          ),
+        );
 
       /// Unknown Route Screen
       case Routes.unknownRouteScreen:

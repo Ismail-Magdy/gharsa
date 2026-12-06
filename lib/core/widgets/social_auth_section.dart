@@ -1,10 +1,13 @@
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:flutter_svg/flutter_svg.dart";
+import "package:gharsa/core/helpers/constants/app_assets.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
+import "package:gharsa/core/widgets/auth_divider.dart";
+import "package:gharsa/core/widgets/custom_feedback_dialog.dart";
 
 class SocialAuthButton extends StatelessWidget {
   const SocialAuthButton({
@@ -51,6 +54,42 @@ class SocialAuthButton extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class SocialAuthSection extends StatelessWidget {
+  const SocialAuthSection({super.key});
+
+  void _showSocialUnavailableFeedback(BuildContext context) {
+    showFeedbackDialog(
+      context,
+      icon: Icons.warning_amber_rounded,
+      color: AppColors.warning,
+      title: "غير متاح حالياً",
+      message: "تسجيل الدخول عبر وسائل التواصل الاجتماعي غير متاح حالياً",
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: .min,
+      children: [
+        const AuthDivider(),
+        verticalSpace(24),
+        SocialAuthButton(
+          text: "تسجيل الدخول بإستخدام جوجل",
+          iconPath: AppAssets.googleIcon,
+          onPressed: () => _showSocialUnavailableFeedback(context),
+        ),
+        verticalSpace(14),
+        SocialAuthButton(
+          text: "تسجيل الدخول بإستخدام فيس بوك",
+          iconPath: AppAssets.facebookIcon,
+          onPressed: () => _showSocialUnavailableFeedback(context),
+        ),
+      ],
     );
   }
 }
