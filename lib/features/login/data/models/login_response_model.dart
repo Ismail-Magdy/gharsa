@@ -27,18 +27,11 @@ class LoginResponseModel {
     return {
       "message": message,
       "token": token,
-      "user": {
-        "email": email,
-        "displayName": displayName,
-      },
+      "user": {"email": email, "displayName": displayName},
     };
   }
 
   LoginResult toEntity() {
-    return LoginResult(
-      token: token,
-      email: email,
-      displayName: displayName,
-    );
+    return LoginResult(token: token, email: email, displayName: displayName);
   }
 }

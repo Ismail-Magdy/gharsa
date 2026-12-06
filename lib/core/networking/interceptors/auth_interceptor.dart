@@ -1,6 +1,4 @@
 import "package:dio/dio.dart";
-import "package:gharsa/core/helpers/constants/storage_keys.dart";
-import "package:gharsa/core/helpers/shared_reference_helpers/secure_storage_helper.dart";
 import "package:gharsa/core/helpers/shared_reference_helpers/session_helper.dart";
 
 class AuthInterceptor extends QueuedInterceptorsWrapper {
@@ -9,7 +7,7 @@ class AuthInterceptor extends QueuedInterceptorsWrapper {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await SecureStorageHelper.getString(StorageKeys.userToken);
+    final token = await SessionHelper.getToken();
     if (token.isNotEmpty) {
       options.headers["Authorization"] = "Bearer $token";
     }

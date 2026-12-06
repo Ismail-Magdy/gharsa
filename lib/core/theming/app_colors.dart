@@ -23,5 +23,5 @@ abstract class AppColors {
   static const Color error = Color(0xFFD32F2F);
   static const Color success = Color(0xFF388E3C);
   static const Color warning = Color(0xFFFFA000);
-  static const Color linkBlue = Color(0xFF2196F3);
+  static const Color linkBlue = Color(0xFF007DFC);
 }

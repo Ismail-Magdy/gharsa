@@ -27,8 +27,7 @@ class SignUpScreen extends StatelessWidget {
             icon: Icons.check_circle_outline_rounded,
             color: AppColors.success,
             title: "تم إنشاء الحساب بنجاح",
-            message:
-                "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني، يرجى فحص بريدك الإلكتروني ثم تسجيل الدخول",
+            message: "تم إرسال رسالة تأكيد إلى بريدك الإلكتروني، يرجى فحص بريدك الإلكتروني ثم تسجيل الدخول",
             onFinish: () {
               context.pushReplacementNamed(Routes.loginScreen);
             },
@@ -45,10 +44,7 @@ class SignUpScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: AppColors.white,
-        appBar: const CustomAppBar(
-          text: "اشتراك",
-          color: AppColors.black,
-        ),
+        appBar: const CustomAppBar(text: "إشتراك", color: AppColors.black),
         body: SafeArea(
           child: SingleChildScrollView(
             padding: .symmetric(horizontal: 24.w, vertical: 16.h),
@@ -66,7 +62,7 @@ class SignUpScreen extends StatelessWidget {
                       "لديك حساب ؟ ",
                       style: TextStyle(
                         fontFamily: AppFonts.cairo,
-                        fontSize: 13.sp,
+                        fontSize: 14.sp,
                         fontWeight: FontWeightHelper.medium,
                         color: AppColors.grey,
                       ),
@@ -78,7 +74,7 @@ class SignUpScreen extends StatelessWidget {
                         "تسجيل دخول",
                         style: TextStyle(
                           fontFamily: AppFonts.cairo,
-                          fontSize: 13.sp,
+                          fontSize: 14.sp,
                           fontWeight: FontWeightHelper.semiBold,
                           color: AppColors.linkBlue,
                         ),

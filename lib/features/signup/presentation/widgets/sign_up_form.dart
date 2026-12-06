@@ -44,17 +44,17 @@ class _SignUpFormState extends State<SignUpForm> {
 
     FocusScope.of(context).unfocus();
     context.read<SignUpCubit>().signUp(
-          SignUpParams(
-            firstName: _firstNameController.text.trim(),
-            lastName: _lastNameController.text.trim(),
-            email: _emailController.text.trim(),
-            mobile: _phoneController.text.trim(),
-            city: _cityController.text.trim(),
-            governorate: _governorateController.text.trim(),
-            password: _passwordController.text,
-            confirmPassword: _confirmPasswordController.text,
-          ),
-        );
+      SignUpParams(
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        email: _emailController.text.trim(),
+        mobile: _phoneController.text.trim(),
+        city: _cityController.text.trim(),
+        governorate: _governorateController.text.trim(),
+        password: _passwordController.text,
+        confirmPassword: _confirmPasswordController.text,
+      ),
+    );
   }
 
   @override
@@ -134,7 +134,7 @@ class _SignUpFormState extends State<SignUpForm> {
           BlocBuilder<SignUpCubit, SignUpState>(
             builder: (context, state) {
               return CustomButton(
-                text: "اشتراك",
+                text: "إشتراك",
                 isLoading: state is SignUpLoading,
                 onPressed: _submit,
                 height: 48.h,

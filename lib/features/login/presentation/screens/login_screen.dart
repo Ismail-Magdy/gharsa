@@ -65,7 +65,7 @@ class LoginScreen extends StatelessWidget {
                       "لا تمتلك حساب ؟ ",
                       style: TextStyle(
                         fontFamily: AppFonts.cairo,
-                        fontSize: 13.sp,
+                        fontSize: 14.sp,
                         fontWeight: FontWeightHelper.medium,
                         color: AppColors.grey,
                       ),
@@ -77,7 +77,7 @@ class LoginScreen extends StatelessWidget {
                         "إصنع واحد",
                         style: TextStyle(
                           fontFamily: AppFonts.cairo,
-                          fontSize: 13.sp,
+                          fontSize: 14.sp,
                           fontWeight: FontWeightHelper.semiBold,
                           color: AppColors.linkBlue,
                         ),

@@ -7,6 +7,8 @@ import "package:gharsa/core/helpers/shared_reference_helpers/shared_pref_helper.
 class SessionHelper {
   SessionHelper._();
 
+  static String? _inMemoryToken;
+
   static final StreamController<void> _sessionExpiredController =
       StreamController<void>.broadcast();
 
@@ -16,7 +18,23 @@ class SessionHelper {
     _sessionExpiredController.add(null);
   }
 
+  static bool get rememberMe {
+    return SharedPrefHelper.getBool(StorageKeys.rememberMe);
+  }
+
+  static Future<String> getToken() async {
+    if (_inMemoryToken != null && _inMemoryToken!.trim().isNotEmpty) {
+      return _inMemoryToken!;
+    }
+    if (!rememberMe) return "";
+    return SecureStorageHelper.getString(StorageKeys.userToken);
+  }
+
   static Future<bool> get isLoggedIn async {
+    if (_inMemoryToken != null && _inMemoryToken!.trim().isNotEmpty) {
+      return true;
+    }
+    if (!rememberMe) return false;
     final token = await SecureStorageHelper.getString(StorageKeys.userToken);
     return token.trim().isNotEmpty;
   }
@@ -29,11 +47,24 @@ class SessionHelper {
     await SharedPrefHelper.setData(StorageKeys.hasSeenOnboarding, true);
   }
 
-  static Future<void> saveSession({required String token}) async {
-    await SecureStorageHelper.setString(StorageKeys.userToken, token);
+  static Future<void> saveSession({
+    required String token,
+    bool rememberMe = true,
+  }) async {
+    _inMemoryToken = token;
+    await SharedPrefHelper.setData(StorageKeys.rememberMe, rememberMe);
+    if (rememberMe) {
+      await SecureStorageHelper.setString(StorageKeys.userToken, token);
+    } else {
+      await SecureStorageHelper.removeData(StorageKeys.userToken);
+    }
   }
 
   static Future<void> clearSession() async {
+    _inMemoryToken = null;
+    await SharedPrefHelper.removeData(StorageKeys.rememberMe);
+    await SharedPrefHelper.removeData(StorageKeys.userEmail);
+    await SharedPrefHelper.removeData(StorageKeys.userName);
     await SecureStorageHelper.clearAll();
   }
 }
