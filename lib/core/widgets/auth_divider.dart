@@ -5,8 +5,8 @@ import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
 
-class AuthEntryDivider extends StatelessWidget {
-  const AuthEntryDivider({super.key});
+class AuthDivider extends StatelessWidget {
+  const AuthDivider({super.key});
 
   @override
   Widget build(BuildContext context) {

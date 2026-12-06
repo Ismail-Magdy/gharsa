@@ -6,8 +6,7 @@ import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/widgets/custom_button.dart";
-import "package:gharsa/features/on_boarding/widgets/auth_entry_divider.dart";
-import "package:gharsa/features/on_boarding/widgets/social_auth_button.dart";
+import "package:gharsa/core/widgets/social_auth_section.dart";
 
 class AuthEntryScreen extends StatelessWidget {
   const AuthEntryScreen({super.key});
@@ -46,19 +45,7 @@ class AuthEntryScreen extends StatelessWidget {
                 borderRadius: 12.r,
               ),
               verticalSpace(40),
-              const AuthEntryDivider(),
-              verticalSpace(40),
-              SocialAuthButton(
-                text: "تسجيل الدخول بإستخدام جوجل",
-                iconPath: AppAssets.googleIcon,
-                onPressed: () {},
-              ),
-              verticalSpace(20),
-              SocialAuthButton(
-                text: "تسجيل الدخول بإستخدام فيس بوك",
-                iconPath: AppAssets.facebookIcon,
-                onPressed: () {},
-              ),
+              const SocialAuthSection(),
             ],
           ),
         ),
