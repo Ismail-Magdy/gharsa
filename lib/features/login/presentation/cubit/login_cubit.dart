@@ -20,13 +20,20 @@ class LoginCubit extends Cubit<LoginState> {
 
     switch (result) {
       case ApiSuccess(:final data):
-        await SessionHelper.saveSession(token: data.token);
-        await SharedPrefHelper.setData(StorageKeys.userEmail, data.email);
-        await SharedPrefHelper.setData(StorageKeys.userName, data.displayName);
-        await SharedPrefHelper.setData(
-          StorageKeys.rememberMe,
-          params.rememberMe,
+        await SessionHelper.saveSession(
+          token: data.token,
+          rememberMe: params.rememberMe,
         );
+        if (params.rememberMe) {
+          await SharedPrefHelper.setData(StorageKeys.userEmail, data.email);
+          await SharedPrefHelper.setData(
+            StorageKeys.userName,
+            data.displayName,
+          );
+        } else {
+          await SharedPrefHelper.removeData(StorageKeys.userEmail);
+          await SharedPrefHelper.removeData(StorageKeys.userName);
+        }
         if (isClosed) return;
         emit(LoginSuccess(data));
       case ApiFailure(:final failure):
