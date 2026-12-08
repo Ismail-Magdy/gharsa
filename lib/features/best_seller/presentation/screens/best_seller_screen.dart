@@ -2,7 +2,7 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";

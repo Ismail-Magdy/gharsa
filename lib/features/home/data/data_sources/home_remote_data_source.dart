@@ -1,5 +1,5 @@
 import "package:dio/dio.dart";
-import "package:gharsa/core/models/product_model.dart";
+import "package:gharsa/features/home/data/models/product_model.dart";
 import "package:gharsa/core/networking/remote/api_constants.dart";
 import "package:gharsa/features/home/data/models/category_model.dart";
 

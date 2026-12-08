@@ -1,4 +1,4 @@
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 
 class ProductModel {
   const ProductModel({

@@ -1,6 +1,6 @@
 import "package:bloc_test/bloc_test.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/networking/remote/api_result.dart";
 import "package:gharsa/core/networking/remote/failure.dart";
 import "package:gharsa/features/best_seller/domain/use_cases/get_best_seller_products_use_case.dart";

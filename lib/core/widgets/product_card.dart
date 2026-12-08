@@ -2,7 +2,7 @@ import "package:cached_network_image/cached_network_image.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
@@ -29,19 +29,19 @@ class ProductCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.productCardBg,
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: .circular(14.r),
         ),
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: .antiAlias,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: .stretch,
           children: [
             Expanded(
               child: ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(14.r)),
+                borderRadius: .vertical(top: .circular(14.r)),
                 child: product.imageCover.isNotEmpty
                     ? CachedNetworkImage(
                         imageUrl: product.imageCover,
-                        fit: BoxFit.cover,
+                        fit: .cover,
                         placeholder: (_, _) =>
                             const Center(child: CupertinoActivityIndicator()),
                         errorWidget: (_, _, _) => Container(
@@ -64,50 +64,18 @@ class ProductCard extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+              padding: .symmetric(horizontal: 10.w, vertical: 12.h),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: .center,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          product.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: AppFonts.cairo,
-                            fontSize: 13.sp,
-                            fontWeight: FontWeightHelper.bold,
-                            color: AppColors.black,
-                          ),
-                        ),
-                        verticalSpace(2),
-                        Text(
-                          "السعر : ${product.formattedPrice} ج",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: AppFonts.cairo,
-                            fontSize: 11.sp,
-                            fontWeight: FontWeightHelper.medium,
-                            color: AppColors.darkGrey,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  horizontalSpace(6),
                   GestureDetector(
                     onTap: onFavoriteTap,
                     child: Container(
                       width: 32.w,
-                      height: 32.w,
+                      height: 32.h,
                       decoration: const BoxDecoration(
                         color: AppColors.favoriteBtnBg,
-                        shape: BoxShape.circle,
+                        shape: .circle,
                       ),
                       child: Icon(
                         isFavorite ? Icons.favorite : Icons.favorite_border,
@@ -117,6 +85,38 @@ class ProductCard extends StatelessWidget {
                         size: 18.sp,
                       ),
                     ),
+                  ),
+
+                  horizontalSpace(6),
+
+                  Column(
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
+                    children: [
+                      Text(
+                        product.name,
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: TextStyle(
+                          fontFamily: AppFonts.cairo,
+                          fontSize: 13.sp,
+                          fontWeight: FontWeightHelper.bold,
+                          color: AppColors.black,
+                        ),
+                      ),
+                      verticalSpace(2),
+                      Text(
+                        "السعر : ${product.formattedPrice} ج",
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: TextStyle(
+                          fontFamily: AppFonts.cairo,
+                          fontSize: 11.sp,
+                          fontWeight: FontWeightHelper.medium,
+                          color: AppColors.darkGrey,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

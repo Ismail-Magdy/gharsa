@@ -1,5 +1,5 @@
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/networking/remote/api_result.dart";
 import "package:gharsa/features/home/domain/entities/category_entity.dart";
 import "package:gharsa/features/home/domain/use_cases/get_categories_use_case.dart";
@@ -27,10 +27,7 @@ class HomeCubit extends Cubit<HomeState> {
     final productsResult = results[1] as ApiResult<PaginatedProductsEntity>;
 
     switch ((categoriesResult, productsResult)) {
-      case (
-        ApiSuccess(:final data),
-        ApiSuccess(data: final paginatedProducts),
-      ):
+      case (ApiSuccess(:final data), ApiSuccess(data: final paginatedProducts)):
         emit(HomeSuccess(categories: data, products: paginatedProducts.items));
       case (ApiFailure(:final failure), _):
         emit(HomeError(failure.message));
