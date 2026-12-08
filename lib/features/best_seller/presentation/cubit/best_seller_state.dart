@@ -1,5 +1,5 @@
 import "package:equatable/equatable.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 
 sealed class BestSellerState extends Equatable {
   const BestSellerState();

@@ -1,6 +1,6 @@
 import "package:bloc_test/bloc_test.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/networking/remote/api_result.dart";
 import "package:gharsa/core/networking/remote/failure.dart";
 import "package:gharsa/features/home/domain/entities/category_entity.dart";
@@ -55,12 +55,10 @@ void main() {
   blocTest<HomeCubit, HomeState>(
     "emits [HomeLoading, HomeSuccess] when categories and products succeed",
     build: () {
-      when(
-        () => mockGetCategoriesUseCase(),
-      ).thenAnswer((_) async => const ApiSuccess(categories));
-      when(
-        () => mockGetHomeProductsUseCase(pageIndex: 1, pageSize: 10),
-      ).thenAnswer((_) async => const ApiSuccess(paginatedProducts));
+      when(() => mockGetCategoriesUseCase())
+          .thenAnswer((_) async => const ApiSuccess(categories));
+      when(() => mockGetHomeProductsUseCase(pageIndex: 1, pageSize: 10))
+          .thenAnswer((_) async => const ApiSuccess(paginatedProducts));
       return HomeCubit(mockGetCategoriesUseCase, mockGetHomeProductsUseCase);
     },
     act: (cubit) => cubit.loadHomeData(),
@@ -76,16 +74,12 @@ void main() {
       when(() => mockGetCategoriesUseCase()).thenAnswer(
         (_) async => const ApiFailure(NetworkFailure("No internet connection")),
       );
-      when(
-        () => mockGetHomeProductsUseCase(pageIndex: 1, pageSize: 10),
-      ).thenAnswer((_) async => const ApiSuccess(paginatedProducts));
+      when(() => mockGetHomeProductsUseCase(pageIndex: 1, pageSize: 10))
+          .thenAnswer((_) async => const ApiSuccess(paginatedProducts));
       return HomeCubit(mockGetCategoriesUseCase, mockGetHomeProductsUseCase);
     },
     act: (cubit) => cubit.loadHomeData(),
-    expect: () => const [
-      HomeLoading(),
-      HomeError("No internet connection"),
-    ],
+    expect: () => const [HomeLoading(), HomeError("No internet connection")],
   );
 
   blocTest<HomeCubit, HomeState>(
@@ -104,11 +98,7 @@ void main() {
         products: [product],
         favoriteIds: {100},
       ),
-      HomeSuccess(
-        categories: categories,
-        products: [product],
-        favoriteIds: {},
-      ),
+      HomeSuccess(categories: categories, products: [product], favoriteIds: {}),
     ],
   );
 }

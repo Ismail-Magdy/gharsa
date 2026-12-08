@@ -1,4 +1,4 @@
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/networking/remote/api_error_handler.dart";
 import "package:gharsa/core/networking/remote/api_result.dart";
 import "package:gharsa/features/best_seller/data/data_sources/best_seller_remote_data_source.dart";

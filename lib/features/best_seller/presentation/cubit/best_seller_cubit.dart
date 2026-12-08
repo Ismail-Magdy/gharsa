@@ -1,5 +1,5 @@
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:gharsa/core/entities/product_entity.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/networking/remote/api_result.dart";
 import "package:gharsa/features/best_seller/domain/use_cases/get_best_seller_products_use_case.dart";
 import "package:gharsa/features/best_seller/presentation/cubit/best_seller_state.dart";
