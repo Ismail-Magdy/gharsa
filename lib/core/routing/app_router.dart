@@ -4,6 +4,9 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gharsa/core/di/dependency_injection.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/unknown_route_screen.dart";
+import "package:gharsa/features/best_seller/presentation/cubit/best_seller_cubit.dart";
+import "package:gharsa/features/best_seller/presentation/screens/best_seller_screen.dart";
+import "package:gharsa/features/home/presentation/cubit/home_cubit.dart";
 import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
 import "package:gharsa/features/login/presentation/screens/login_screen.dart";
 import "package:gharsa/features/on_boarding/screens/auth_entry_screen.dart";
@@ -53,9 +56,21 @@ class AppRouter {
       /// Root Screen
       case Routes.rootScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) => getIt<RootCubit>(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<RootCubit>()),
+              BlocProvider(create: (_) => getIt<HomeCubit>()..loadHomeData()),
+            ],
             child: const RootScreen(),
+          ),
+        );
+
+      /// Best Seller Screen
+      case Routes.bestSellerScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<BestSellerCubit>()..getBestSellerProducts(),
+            child: const BestSellerScreen(),
           ),
         );
 

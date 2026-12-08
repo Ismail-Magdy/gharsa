@@ -80,6 +80,7 @@ flutter:
     - assets/svgs/splash/
     - assets/svgs/on_boarding/
     - assets/svgs/root/
+    - assets/svgs/home/
 
   fonts:
     - family: Cairo

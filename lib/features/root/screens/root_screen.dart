@@ -5,19 +5,13 @@ import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
 import "package:gharsa/core/widgets/exit_confirmation_wrapper.dart";
+import "package:gharsa/features/home/presentation/screens/home_screen.dart";
 import "package:gharsa/features/root/cubit/root_cubit.dart";
 import "package:gharsa/features/root/cubit/root_state.dart";
 import "package:gharsa/features/root/widgets/root_bottom_nav_bar.dart";
 
 class RootScreen extends StatelessWidget {
   const RootScreen({super.key});
-
-  static const List<Widget> _screens = [
-    _PlaceholderTabScreen(title: "Home Screen"),
-    _PlaceholderTabScreen(title: "Cart Screen"),
-    _PlaceholderTabScreen(title: "Chat Screen"),
-    _PlaceholderTabScreen(title: "Profile Screen"),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +23,15 @@ class RootScreen extends StatelessWidget {
             final currentIndex = switch (state) {
               RootTabChanged(:final currentIndex) => currentIndex,
             };
-            return IndexedStack(index: currentIndex, children: _screens);
+            return IndexedStack(
+              index: currentIndex,
+              children: const [
+                HomeScreen(),
+                _PlaceholderTabScreen(title: "Cart Screen"),
+                _PlaceholderTabScreen(title: "Chat Screen"),
+                _PlaceholderTabScreen(title: "Profile Screen"),
+              ],
+            );
           },
         ),
         bottomNavigationBar: BlocBuilder<RootCubit, RootState>(

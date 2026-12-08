@@ -25,4 +25,12 @@ abstract class AppColors {
   static const Color success = Color(0xFF388E3C);
   static const Color warning = Color(0xFFFFA000);
   static const Color linkBlue = Color(0xFF007DFC);
+
+  // Home & Product UI
+  static const Color productCardBg = Color(0xFFEAF3EA);
+  static const Color favoriteBtnBg = Color(0xFFC2DEC2);
+  static const Color promoBannerLightBg = Color(0xFFEBF3EB);
+  static const Color promoBadgeYellow = Color(0xFFF3BA38);
+  static const Color favoriteRed = Color(0xFFE53935);
+  static const Color searchBorderGrey = Color(0xFFE0E0E0);
 }

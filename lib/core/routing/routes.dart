@@ -6,6 +6,7 @@ abstract class Routes {
   static const String signupScreen = "signupScreen";
   static const String rootScreen = "rootScreen";
   static const String homeScreen = "homeScreen";
+  static const String bestSellerScreen = "bestSellerScreen";
   static const String productDetailsScreen = "productDetailsScreen";
   static const String searchScreen = "searchScreen";
   static const String cartScreen = "cartScreen";

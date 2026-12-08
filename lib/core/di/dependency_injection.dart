@@ -6,6 +6,17 @@ import "package:shared_preferences/shared_preferences.dart";
 
 import "package:gharsa/core/networking/remote/dio_factory.dart";
 import "package:gharsa/core/networking/remote/network_info.dart";
+import "package:gharsa/features/best_seller/data/data_sources/best_seller_remote_data_source.dart";
+import "package:gharsa/features/best_seller/data/repositories/best_seller_repository_impl.dart";
+import "package:gharsa/features/best_seller/domain/repositories/best_seller_repository.dart";
+import "package:gharsa/features/best_seller/domain/use_cases/get_best_seller_products_use_case.dart";
+import "package:gharsa/features/best_seller/presentation/cubit/best_seller_cubit.dart";
+import "package:gharsa/features/home/data/data_sources/home_remote_data_source.dart";
+import "package:gharsa/features/home/data/repositories/home_repository_impl.dart";
+import "package:gharsa/features/home/domain/repositories/home_repository.dart";
+import "package:gharsa/features/home/domain/use_cases/get_categories_use_case.dart";
+import "package:gharsa/features/home/domain/use_cases/get_home_products_use_case.dart";
+import "package:gharsa/features/home/presentation/cubit/home_cubit.dart";
 import "package:gharsa/features/login/data/data_sources/login_remote_data_source.dart";
 import "package:gharsa/features/login/data/repositories/login_repository_impl.dart";
 import "package:gharsa/features/login/domain/repositories/login_repository.dart";
@@ -44,6 +55,12 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<SignUpRemoteDataSource>(
     () => SignUpRemoteDataSourceImpl(getIt<Dio>()),
   );
+  getIt.registerLazySingleton<HomeRemoteDataSource>(
+    () => HomeRemoteDataSourceImpl(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<BestSellerRemoteDataSource>(
+    () => BestSellerRemoteDataSourceImpl(getIt<Dio>()),
+  );
 
   // Repositories
   getIt.registerLazySingleton<LoginRepository>(
@@ -51,6 +68,12 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<SignUpRepository>(
     () => SignUpRepositoryImpl(getIt<SignUpRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<HomeRepository>(
+    () => HomeRepositoryImpl(getIt<HomeRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<BestSellerRepository>(
+    () => BestSellerRepositoryImpl(getIt<BestSellerRemoteDataSource>()),
   );
 
   // Use Cases
@@ -60,9 +83,27 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<SignUpUseCase>(
     () => SignUpUseCase(getIt<SignUpRepository>()),
   );
+  getIt.registerLazySingleton<GetCategoriesUseCase>(
+    () => GetCategoriesUseCase(getIt<HomeRepository>()),
+  );
+  getIt.registerLazySingleton<GetHomeProductsUseCase>(
+    () => GetHomeProductsUseCase(getIt<HomeRepository>()),
+  );
+  getIt.registerLazySingleton<GetBestSellerProductsUseCase>(
+    () => GetBestSellerProductsUseCase(getIt<BestSellerRepository>()),
+  );
 
   // Cubits
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUseCase>()));
   getIt.registerFactory<SignUpCubit>(() => SignUpCubit(getIt<SignUpUseCase>()));
   getIt.registerFactory<RootCubit>(RootCubit.new);
+  getIt.registerFactory<HomeCubit>(
+    () => HomeCubit(
+      getIt<GetCategoriesUseCase>(),
+      getIt<GetHomeProductsUseCase>(),
+    ),
+  );
+  getIt.registerFactory<BestSellerCubit>(
+    () => BestSellerCubit(getIt<GetBestSellerProductsUseCase>()),
+  );
 }
