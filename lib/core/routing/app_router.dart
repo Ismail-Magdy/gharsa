@@ -8,6 +8,8 @@ import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
 import "package:gharsa/features/login/presentation/screens/login_screen.dart";
 import "package:gharsa/features/on_boarding/screens/auth_entry_screen.dart";
 import "package:gharsa/features/on_boarding/screens/on_boarding_screen.dart";
+import "package:gharsa/features/root/cubit/root_cubit.dart";
+import "package:gharsa/features/root/screens/root_screen.dart";
 import "package:gharsa/features/signup/presentation/cubit/sign_up_cubit.dart";
 import "package:gharsa/features/signup/presentation/screens/sign_up_screen.dart";
 import "package:gharsa/features/splash/screens/splash_screen.dart";
@@ -45,6 +47,15 @@ class AppRouter {
           builder: (_) => BlocProvider(
             create: (_) => getIt<SignUpCubit>(),
             child: const SignUpScreen(),
+          ),
+        );
+
+      /// Root Screen
+      case Routes.rootScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<RootCubit>(),
+            child: const RootScreen(),
           ),
         );
 

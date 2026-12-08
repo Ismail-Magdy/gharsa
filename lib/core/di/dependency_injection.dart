@@ -11,6 +11,7 @@ import "package:gharsa/features/login/data/repositories/login_repository_impl.da
 import "package:gharsa/features/login/domain/repositories/login_repository.dart";
 import "package:gharsa/features/login/domain/use_cases/login_use_case.dart";
 import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
+import "package:gharsa/features/root/cubit/root_cubit.dart";
 import "package:gharsa/features/signup/data/data_sources/sign_up_remote_data_source.dart";
 import "package:gharsa/features/signup/data/repositories/sign_up_repository_impl.dart";
 import "package:gharsa/features/signup/domain/repositories/sign_up_repository.dart";
@@ -63,4 +64,5 @@ Future<void> setupDependencies() async {
   // Cubits
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUseCase>()));
   getIt.registerFactory<SignUpCubit>(() => SignUpCubit(getIt<SignUpUseCase>()));
+  getIt.registerFactory<RootCubit>(RootCubit.new);
 }

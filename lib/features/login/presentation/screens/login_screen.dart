@@ -29,7 +29,7 @@ class LoginScreen extends StatelessWidget {
             title: "تم تسجيل الدخول بنجاح",
             message: "أهلاً بك في غرسة",
             onFinish: () {
-              context.pushNamedAndRemoveAll(Routes.homeScreen);
+              context.pushNamedAndRemoveAll(Routes.rootScreen);
             },
           );
         } else if (state is LoginError) {

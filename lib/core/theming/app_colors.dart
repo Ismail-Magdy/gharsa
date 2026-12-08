@@ -18,6 +18,7 @@ abstract class AppColors {
   static const Color grey = Color(0xFF9E9E9E);
   static const Color lightGrey = Color(0xFFF5F5F5);
   static const Color darkGrey = Color(0xFF616161);
+  static const Color unselectedTabGrey = Color(0xFFB0B0B0);
 
   // Semantic
   static const Color error = Color(0xFFD32F2F);

@@ -29,7 +29,7 @@ void main() async {
   // Resolve initial route once per session rules
   final String initialRoute;
   if (await SessionHelper.isLoggedIn) {
-    initialRoute = Routes.homeScreen;
+    initialRoute = Routes.rootScreen;
   } else if (!SessionHelper.hasSeenOnboarding) {
     initialRoute = Routes.splashScreen;
   } else {
