@@ -63,32 +63,12 @@ class ProductCard extends StatelessWidget {
                       ),
               ),
             ),
+
             Padding(
               padding: .symmetric(horizontal: 10.w, vertical: 12.h),
               child: Row(
                 crossAxisAlignment: .center,
                 children: [
-                  GestureDetector(
-                    onTap: onFavoriteTap,
-                    child: Container(
-                      width: 32.w,
-                      height: 32.h,
-                      decoration: const BoxDecoration(
-                        color: AppColors.favoriteBtnBg,
-                        shape: .circle,
-                      ),
-                      child: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: isFavorite
-                            ? AppColors.favoriteRed
-                            : AppColors.white,
-                        size: 18.sp,
-                      ),
-                    ),
-                  ),
-
-                  horizontalSpace(6),
-
                   Column(
                     crossAxisAlignment: .start,
                     mainAxisSize: .min,
@@ -117,6 +97,27 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                     ],
+                  ),
+
+                  Spacer(),
+
+                  GestureDetector(
+                    onTap: onFavoriteTap,
+                    child: Container(
+                      width: 32.w,
+                      height: 32.h,
+                      decoration: const BoxDecoration(
+                        color: AppColors.favoriteBtnBg,
+                        shape: .circle,
+                      ),
+                      child: Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_border,
+                        color: isFavorite
+                            ? AppColors.favoriteRed
+                            : AppColors.white,
+                        size: 18.sp,
+                      ),
+                    ),
                   ),
                 ],
               ),
