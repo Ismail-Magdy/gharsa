@@ -35,14 +35,14 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: .spaceBetween,
       children: [
         Row(
           children: [
-            SvgPicture.asset(AppAssets.cloudIcon, width: 26.w, height: 26.w),
+            SvgPicture.asset(AppAssets.cloudIcon, width: 26.w, height: 26.h),
             horizontalSpace(10),
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   "صباح الخير",
@@ -70,7 +70,7 @@ class HomeHeader extends StatelessWidget {
           onTap: onProfileTap,
           child: Container(
             width: 40.w,
-            height: 40.w,
+            height: 40.h,
             decoration: const BoxDecoration(
               color: AppColors.primaryColor,
               shape: BoxShape.circle,
