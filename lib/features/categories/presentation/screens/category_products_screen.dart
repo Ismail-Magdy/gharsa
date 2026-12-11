@@ -1,15 +1,13 @@
-import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
-import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/widgets/custom_app_bar.dart";
 import "package:gharsa/core/widgets/error_screen.dart";
-import "package:gharsa/core/widgets/product_card.dart";
 import "package:gharsa/features/categories/presentation/cubit/category_products_cubit.dart";
 import "package:gharsa/features/categories/presentation/cubit/category_products_state.dart";
+import "package:gharsa/features/categories/presentation/widgets/category_products_grid.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:skeletonizer/skeletonizer.dart";
 
@@ -141,7 +139,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
             CategoryProductsInitial() ||
             CategoryProductsLoading() => const Skeletonizer(
               enabled: true,
-              child: _CategoryProductsGrid(
+              child: CategoryProductsGrid(
                 products: _skeletonProducts,
                 favoriteIds: {},
                 isLoadingMore: false,
@@ -168,7 +166,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                       onRefresh: () => context
                           .read<CategoryProductsCubit>()
                           .getCategoryProducts(widget.args.categoryId),
-                      child: _CategoryProductsGrid(
+                      child: CategoryProductsGrid(
                         scrollController: _scrollController,
                         products: products,
                         favoriteIds: favoriteIds,
@@ -185,56 +183,4 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
   }
 }
 
-class _CategoryProductsGrid extends StatelessWidget {
-  const _CategoryProductsGrid({
-    this.scrollController,
-    required this.products,
-    required this.favoriteIds,
-    required this.isLoadingMore,
-    this.onFavoriteTap,
-  });
-
-  final ScrollController? scrollController;
-  final List<ProductEntity> products;
-  final Set<int> favoriteIds;
-  final bool isLoadingMore;
-  final ValueChanged<int>? onFavoriteTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomScrollView(
-      controller: scrollController,
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverPadding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-          sliver: SliverGrid(
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 12.w,
-              mainAxisSpacing: 12.h,
-              childAspectRatio: 0.78,
-            ),
-            delegate: SliverChildBuilderDelegate((context, index) {
-              final product = products[index];
-              return ProductCard(
-                product: product,
-                isFavorite: favoriteIds.contains(product.id),
-                onFavoriteTap: () => onFavoriteTap?.call(product.id),
-              );
-            }, childCount: products.length),
-          ),
-        ),
-        if (isLoadingMore)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 16.h),
-              child: const Center(child: CupertinoActivityIndicator()),
-            ),
-          )
-        else
-          SliverToBoxAdapter(child: verticalSpace(12)),
-      ],
-    );
-  }
-}
+// 241
