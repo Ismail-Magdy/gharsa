@@ -33,10 +33,10 @@ class HomeCategoriesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: .spaceBetween,
           children: [
             Text(
               "الأقسام",
@@ -49,69 +49,65 @@ class HomeCategoriesSection extends StatelessWidget {
             ),
             GestureDetector(
               onTap: onViewAllTap,
-              child: Row(
-                children: [
-                  Text(
-                    "عرض الكل",
-                    style: TextStyle(
-                      fontFamily: AppFonts.cairo,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeightHelper.medium,
-                      color: AppColors.primaryColor,
-                    ),
-                  ),
-                  horizontalSpace(4),
-                  Icon(
-                    Icons.arrow_forward_ios,
-                    size: 12.sp,
-                    color: AppColors.primaryColor,
-                  ),
-                ],
+              child: Text(
+                "عرض الكل",
+                style: TextStyle(
+                  fontFamily: AppFonts.cairo,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeightHelper.medium,
+                  color: AppColors.primaryColor,
+                ),
               ),
             ),
           ],
         ),
-        verticalSpace(14),
-        SizedBox(
-          height: 82.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: categories.length,
-            separatorBuilder: (_, _) => horizontalSpace(20),
-            itemBuilder: (context, index) {
-              final category = categories[index];
-              return GestureDetector(
-                onTap: () => onCategoryTap?.call(category),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 52.w,
-                      height: 52.w,
-                      padding: EdgeInsets.all(10.w),
-                      decoration: BoxDecoration(
-                        color: AppColors.lightGrey,
-                        borderRadius: BorderRadius.circular(14.r),
-                      ),
-                      child: SvgPicture.asset(_iconForCategory(category.id)),
-                    ),
-                    verticalSpace(6),
-                    Text(
-                      category.name,
-                      style: TextStyle(
-                        fontFamily: AppFonts.cairo,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeightHelper.medium,
-                        color: AppColors.darkGrey,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
+        verticalSpace(25),
+        if (categories.length <= 4)
+          Padding(
+            padding: .symmetric(horizontal: 10.w),
+            child: Row(
+              mainAxisAlignment: .spaceBetween,
+              children: categories.map(_buildCategoryItem).toList(),
+            ),
+          )
+        else
+          SizedBox(
+            height: 82.h,
+            child: ListView.separated(
+              scrollDirection: .horizontal,
+              itemCount: categories.length,
+              separatorBuilder: (_, _) => horizontalSpace(32),
+              itemBuilder: (context, index) =>
+                  _buildCategoryItem(categories[index]),
+            ),
           ),
-        ),
       ],
+    );
+  }
+
+  Widget _buildCategoryItem(CategoryEntity category) {
+    return GestureDetector(
+      onTap: () => onCategoryTap?.call(category),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          SizedBox(
+            width: 44.w,
+            height: 44.h,
+            child: SvgPicture.asset(_iconForCategory(category.id)),
+          ),
+          verticalSpace(5),
+          Text(
+            category.name,
+            style: TextStyle(
+              fontFamily: AppFonts.cairo,
+              fontSize: 13.sp,
+              fontWeight: FontWeightHelper.medium,
+              color: AppColors.darkGrey,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

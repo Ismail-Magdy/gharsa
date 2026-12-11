@@ -1,18 +1,12 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
-import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/widgets/error_screen.dart";
 import "package:gharsa/features/home/domain/entities/category_entity.dart";
 import "package:gharsa/features/home/presentation/cubit/home_cubit.dart";
 import "package:gharsa/features/home/presentation/cubit/home_state.dart";
-import "package:gharsa/features/home/presentation/widgets/home_best_seller_section.dart";
-import "package:gharsa/features/home/presentation/widgets/home_categories_section.dart";
-import "package:gharsa/features/home/presentation/widgets/home_header.dart";
-import "package:gharsa/features/home/presentation/widgets/home_promo_banner.dart";
-import "package:gharsa/features/home/presentation/widgets/home_search_bar.dart";
+import "package:gharsa/features/home/presentation/screens/home_body.dart";
 import "package:skeletonizer/skeletonizer.dart";
 
 class HomeScreen extends StatelessWidget {
@@ -101,7 +95,7 @@ class HomeScreen extends StatelessWidget {
               ),
               HomeInitial() || HomeLoading() => Skeletonizer(
                 enabled: true,
-                child: _HomeBody(
+                child: HomeBody(
                   categories: _skeletonCategories,
                   products: _skeletonProducts,
                   favoriteIds: const {},
@@ -115,7 +109,7 @@ class HomeScreen extends StatelessWidget {
                 RefreshIndicator(
                   color: AppColors.primaryColor,
                   onRefresh: () => context.read<HomeCubit>().loadHomeData(),
-                  child: _HomeBody(
+                  child: HomeBody(
                     categories: categories,
                     products: products,
                     favoriteIds: favoriteIds,
@@ -126,47 +120,6 @@ class HomeScreen extends StatelessWidget {
             };
           },
         ),
-      ),
-    );
-  }
-}
-
-class _HomeBody extends StatelessWidget {
-  const _HomeBody({
-    required this.categories,
-    required this.products,
-    required this.favoriteIds,
-    this.onFavoriteTap,
-  });
-
-  final List<CategoryEntity> categories;
-  final List<ProductEntity> products;
-  final Set<int> favoriteIds;
-  final ValueChanged<int>? onFavoriteTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: .symmetric(horizontal: 16.w, vertical: 12.h),
-      child: Column(
-        crossAxisAlignment: .start,
-        children: [
-          const HomeHeader(),
-          verticalSpace(16),
-          const HomePromoBanner(),
-          verticalSpace(16),
-          const HomeSearchBar(),
-          verticalSpace(20),
-          HomeCategoriesSection(categories: categories),
-          verticalSpace(20),
-          HomeBestSellerSection(
-            products: products,
-            favoriteIds: favoriteIds,
-            onFavoriteTap: onFavoriteTap,
-          ),
-          verticalSpace(16),
-        ],
       ),
     );
   }
