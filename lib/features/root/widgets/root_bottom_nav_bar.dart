@@ -1,3 +1,5 @@
+import "dart:ui";
+
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:flutter_svg/flutter_svg.dart";
@@ -25,43 +27,58 @@ class RootBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: Container(
-        margin: .symmetric(horizontal: 20.w, vertical: 12.h),
-        padding: .symmetric(horizontal: 16.w, vertical: 14.h),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: .circular(28.r),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withValues(alpha: 0.08),
-              blurRadius: 20,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: .spaceAround,
-          children: List.generate(_icons.length, (index) {
-            final isSelected = index == currentIndex;
-            return GestureDetector(
-              behavior: .opaque,
-              onTap: () => onTabSelected(index),
-              child: Padding(
-                padding: .symmetric(horizontal: 12.w, vertical: 4.h),
-                child: SvgPicture.asset(
-                  _icons[index],
-                  width: 24.w,
-                  height: 24.h,
-                  colorFilter: .mode(
-                    isSelected
-                        ? AppColors.primaryColor
-                        : AppColors.unselectedTabGrey,
-                    .srcIn,
-                  ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(28.r),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+              decoration: BoxDecoration(
+                color: AppColors.white.withValues(alpha: 0.72),
+                borderRadius: BorderRadius.circular(28.r),
+                border: Border.all(
+                  color: AppColors.white.withValues(alpha: 0.85),
+                  width: 1.2,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.black.withValues(alpha: 0.08),
+                    blurRadius: 20,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
               ),
-            );
-          }),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: List.generate(_icons.length, (index) {
+                  final isSelected = index == currentIndex;
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => onTabSelected(index),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 4.h,
+                      ),
+                      child: SvgPicture.asset(
+                        _icons[index],
+                        width: 24.w,
+                        height: 24.h,
+                        colorFilter: ColorFilter.mode(
+                          isSelected
+                              ? AppColors.primaryColor
+                              : AppColors.unselectedTabGrey,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ),
         ),
       ),
     );

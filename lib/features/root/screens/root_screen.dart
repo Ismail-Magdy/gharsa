@@ -18,30 +18,31 @@ class RootScreen extends StatelessWidget {
     return ExitConfirmationWrapper(
       child: Scaffold(
         backgroundColor: AppColors.white,
+        extendBody: true,
         body: BlocBuilder<RootCubit, RootState>(
           builder: (context, state) {
             final currentIndex = switch (state) {
               RootTabChanged(:final currentIndex) => currentIndex,
             };
-            return IndexedStack(
-              index: currentIndex,
-              children: const [
-                HomeScreen(),
-                _PlaceholderTabScreen(title: "Cart Screen"),
-                _PlaceholderTabScreen(title: "Chat Screen"),
-                _PlaceholderTabScreen(title: "Profile Screen"),
+            return Stack(
+              children: [
+                IndexedStack(
+                  index: currentIndex,
+                  children: const [
+                    HomeScreen(),
+                    _PlaceholderTabScreen(title: "Cart Screen"),
+                    _PlaceholderTabScreen(title: "Chat Screen"),
+                    _PlaceholderTabScreen(title: "Profile Screen"),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: RootBottomNavBar(
+                    currentIndex: currentIndex,
+                    onTabSelected: context.read<RootCubit>().changeTab,
+                  ),
+                ),
               ],
-            );
-          },
-        ),
-        bottomNavigationBar: BlocBuilder<RootCubit, RootState>(
-          builder: (context, state) {
-            final currentIndex = switch (state) {
-              RootTabChanged(:final currentIndex) => currentIndex,
-            };
-            return RootBottomNavBar(
-              currentIndex: currentIndex,
-              onTabSelected: context.read<RootCubit>().changeTab,
             );
           },
         ),

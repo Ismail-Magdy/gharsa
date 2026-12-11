@@ -44,7 +44,7 @@ class HomeBody extends StatelessWidget {
             favoriteIds: favoriteIds,
             onFavoriteTap: onFavoriteTap,
           ),
-          verticalSpace(16),
+          verticalSpace(100),
         ],
       ),
     );
