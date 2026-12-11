@@ -11,53 +11,56 @@ class HomePromoBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
+      width: .infinity,
       decoration: BoxDecoration(
         color: AppColors.promoBannerLightBg,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: .circular(16.r),
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: .antiAlias,
       child: Column(
         children: [
           Container(
-            height: 54.h,
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            height: 80.h,
+            width: .infinity,
+            padding: .symmetric(horizontal: 16.w),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 colors: [
                   AppColors.promoBannerLightBg,
                   AppColors.splashGradientBottom,
                 ],
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
+                begin: .topRight,
+                end: .bottomLeft,
               ),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: .spaceBetween,
               children: [
                 Icon(
                   Icons.eco_outlined,
                   color: AppColors.primaryColor.withValues(alpha: 0.35),
-                  size: 38.sp,
+                  size: 45.sp,
                 ),
                 Icon(
                   Icons.local_florist_outlined,
                   color: AppColors.primaryColor.withValues(alpha: 0.3),
-                  size: 34.sp,
+                  size: 45.sp,
                 ),
               ],
             ),
           ),
           Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h),
+            width: .infinity,
+            padding: .symmetric(horizontal: 18.w, vertical: 14.h),
             decoration: BoxDecoration(
               color: AppColors.primaryColor,
-              borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
+              borderRadius: .vertical(
+                top: .circular(10.r),
+                bottom: .circular(16.r),
+              ),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   "توصيل مجاني",
@@ -70,16 +73,13 @@ class HomePromoBanner extends StatelessWidget {
                 ),
                 verticalSpace(6),
                 Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 4.h,
-                  ),
+                  padding: .symmetric(horizontal: 12.w, vertical: 4.h),
                   decoration: BoxDecoration(
                     color: AppColors.promoBadgeYellow,
-                    borderRadius: BorderRadius.circular(8.r),
+                    borderRadius: .circular(8.r),
                   ),
                   child: Text(
-                    "From 20 EGP",
+                    "عشرون جنيها",
                     style: TextStyle(
                       fontFamily: AppFonts.cairo,
                       fontSize: 11.sp,

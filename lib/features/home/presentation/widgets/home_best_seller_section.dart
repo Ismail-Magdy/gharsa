@@ -1,5 +1,6 @@
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:gharsa/core/helpers/extensions/navigation_extension.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/routing/routes.dart";
@@ -27,10 +28,10 @@ class HomeBestSellerSection extends StatelessWidget {
     final visibleProducts = products.take(4).toList();
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          mainAxisAlignment: .spaceBetween,
           children: [
             Text(
               "الأكثر مبيعاً",
@@ -42,26 +43,15 @@ class HomeBestSellerSection extends StatelessWidget {
               ),
             ),
             GestureDetector(
-              onTap: () =>
-                  Navigator.of(context).pushNamed(Routes.bestSellerScreen),
-              child: Row(
-                children: [
-                  Text(
-                    "عرض الكل",
-                    style: TextStyle(
-                      fontFamily: AppFonts.cairo,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeightHelper.medium,
-                      color: AppColors.primaryColor,
-                    ),
-                  ),
-                  horizontalSpace(4),
-                  Icon(
-                    Icons.arrow_forward_ios,
-                    size: 12.sp,
-                    color: AppColors.primaryColor,
-                  ),
-                ],
+              onTap: () => context.pushNamed(Routes.bestSellerScreen),
+              child: Text(
+                "عرض الكل",
+                style: TextStyle(
+                  fontFamily: AppFonts.cairo,
+                  fontSize: 13.sp,
+                  fontWeight: FontWeightHelper.medium,
+                  color: AppColors.primaryColor,
+                ),
               ),
             ),
           ],
@@ -70,7 +60,7 @@ class HomeBestSellerSection extends StatelessWidget {
         if (visibleProducts.isEmpty)
           Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 24.h),
+              padding: .symmetric(vertical: 24.h),
               child: Text(
                 "لا توجد منتجات متاحة حالياً",
                 style: TextStyle(

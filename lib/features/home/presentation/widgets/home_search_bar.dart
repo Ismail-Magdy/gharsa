@@ -5,6 +5,7 @@ import "package:gharsa/core/helpers/constants/app_assets.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
+import "package:gharsa/features/home/presentation/widgets/action_icon_box.dart";
 
 class HomeSearchBar extends StatelessWidget {
   const HomeSearchBar({
@@ -22,7 +23,7 @@ class HomeSearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _ActionIconBox(
+        ActionIconBox(
           onTap: onNotificationTap,
           child: Icon(
             Icons.notifications_none_rounded,
@@ -36,11 +37,11 @@ class HomeSearchBar extends StatelessWidget {
             onTap: onSearchTap,
             child: Container(
               height: 44.h,
-              padding: EdgeInsets.symmetric(horizontal: 14.w),
+              padding: .symmetric(horizontal: 14.w),
               decoration: BoxDecoration(
                 color: AppColors.white,
-                borderRadius: BorderRadius.circular(12.r),
-                border: Border.all(color: AppColors.searchBorderGrey),
+                borderRadius: .circular(12.r),
+                border: .all(color: AppColors.searchBorderGrey),
               ),
               child: Row(
                 children: [
@@ -50,7 +51,7 @@ class HomeSearchBar extends StatelessWidget {
                     "بحث",
                     style: TextStyle(
                       fontFamily: AppFonts.cairo,
-                      fontSize: 13.sp,
+                      fontSize: 14.sp,
                       color: AppColors.grey,
                     ),
                   ),
@@ -60,39 +61,15 @@ class HomeSearchBar extends StatelessWidget {
           ),
         ),
         horizontalSpace(10),
-        _ActionIconBox(
+        ActionIconBox(
           onTap: onFilterTap,
           child: SvgPicture.asset(
             AppAssets.filterIcon,
             width: 20.w,
-            height: 20.w,
+            height: 20.h,
           ),
         ),
       ],
-    );
-  }
-}
-
-class _ActionIconBox extends StatelessWidget {
-  const _ActionIconBox({required this.child, this.onTap});
-
-  final Widget child;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 44.h,
-        height: 44.h,
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(color: AppColors.searchBorderGrey),
-        ),
-        child: Center(child: child),
-      ),
     );
   }
 }
