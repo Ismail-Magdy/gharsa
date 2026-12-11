@@ -1,6 +1,9 @@
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:gharsa/core/helpers/extensions/navigation_extension.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
+import "package:gharsa/core/routing/routes.dart";
+import "package:gharsa/features/categories/presentation/screens/category_products_screen.dart";
 import "package:gharsa/features/home/domain/entities/category_entity.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/features/home/presentation/widgets/home_best_seller_section.dart";
@@ -37,7 +40,17 @@ class HomeBody extends StatelessWidget {
           verticalSpace(16),
           const HomeSearchBar(),
           verticalSpace(20),
-          HomeCategoriesSection(categories: categories),
+          HomeCategoriesSection(
+            categories: categories,
+            onViewAllTap: () => context.pushNamed(Routes.allCategoriesScreen),
+            onCategoryTap: (category) => context.pushNamed(
+              Routes.categoryProductsScreen,
+              arguments: CategoryProductsArgs(
+                categoryId: category.id,
+                categoryName: category.name,
+              ),
+            ),
+          ),
           verticalSpace(20),
           HomeBestSellerSection(
             products: products,

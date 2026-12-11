@@ -6,6 +6,10 @@ import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/unknown_route_screen.dart";
 import "package:gharsa/features/best_seller/presentation/cubit/best_seller_cubit.dart";
 import "package:gharsa/features/best_seller/presentation/screens/best_seller_screen.dart";
+import "package:gharsa/features/categories/presentation/cubit/categories_cubit.dart";
+import "package:gharsa/features/categories/presentation/cubit/category_products_cubit.dart";
+import "package:gharsa/features/categories/presentation/screens/all_categories_screen.dart";
+import "package:gharsa/features/categories/presentation/screens/category_products_screen.dart";
 import "package:gharsa/features/home/presentation/cubit/home_cubit.dart";
 import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
 import "package:gharsa/features/login/presentation/screens/login_screen.dart";
@@ -62,6 +66,30 @@ class AppRouter {
               BlocProvider(create: (_) => getIt<HomeCubit>()..loadHomeData()),
             ],
             child: const RootScreen(),
+          ),
+        );
+
+      /// All Categories Screen
+      case Routes.allCategoriesScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<CategoriesCubit>()..getCategories(),
+            child: const AllCategoriesScreen(),
+          ),
+        );
+
+      /// Category Products Screen
+      case Routes.categoryProductsScreen:
+        final args = settings.arguments;
+        if (args is! CategoryProductsArgs) {
+          return MaterialPageRoute(builder: (_) => const UnknownRouteScreen());
+        }
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) =>
+                getIt<CategoryProductsCubit>()
+                  ..getCategoryProducts(args.categoryId),
+            child: CategoryProductsScreen(args: args),
           ),
         );
 
