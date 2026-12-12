@@ -11,6 +11,7 @@ abstract class Routes {
   static const String bestSellerScreen = "bestSellerScreen";
   static const String productDetailsScreen = "productDetailsScreen";
   static const String searchScreen = "searchScreen";
+  static const String notificationsScreen = "notificationsScreen";
   static const String cartScreen = "cartScreen";
   static const String profileScreen = "profileScreen";
   static const String unknownRouteScreen = "unknownRouteScreen";

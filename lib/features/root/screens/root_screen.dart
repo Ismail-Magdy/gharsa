@@ -7,6 +7,7 @@ import "package:gharsa/core/theming/font_weight_helper.dart";
 import "package:gharsa/core/widgets/exit_confirmation_wrapper.dart";
 import "package:gharsa/features/home/presentation/screens/home_screen.dart";
 import "package:gharsa/features/home/presentation/widgets/custom_home_drawer.dart";
+import "package:gharsa/features/profile/presentation/screens/profile_screen.dart";
 import "package:gharsa/features/root/cubit/root_cubit.dart";
 import "package:gharsa/features/root/cubit/root_state.dart";
 import "package:gharsa/features/root/widgets/root_bottom_nav_bar.dart";
@@ -34,7 +35,7 @@ class RootScreen extends StatelessWidget {
                     HomeScreen(),
                     _PlaceholderTabScreen(title: "Cart Screen"),
                     _PlaceholderTabScreen(title: "Chat Screen"),
-                    _PlaceholderTabScreen(title: "Profile Screen"),
+                    ProfileScreen(),
                   ],
                 ),
                 Align(

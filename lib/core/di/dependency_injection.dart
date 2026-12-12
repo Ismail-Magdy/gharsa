@@ -4,6 +4,7 @@ import "package:get_it/get_it.dart";
 import "package:internet_connection_checker_plus/internet_connection_checker_plus.dart";
 import "package:shared_preferences/shared_preferences.dart";
 
+import "package:gharsa/core/helpers/shared_reference_helpers/session_helper.dart";
 import "package:gharsa/core/networking/remote/dio_factory.dart";
 import "package:gharsa/core/networking/remote/network_info.dart";
 import "package:gharsa/features/best_seller/data/data_sources/best_seller_remote_data_source.dart";
@@ -29,7 +30,17 @@ import "package:gharsa/features/login/data/repositories/login_repository_impl.da
 import "package:gharsa/features/login/domain/repositories/login_repository.dart";
 import "package:gharsa/features/login/domain/use_cases/login_use_case.dart";
 import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
+import "package:gharsa/features/product_details/data/data_sources/product_details_remote_data_source.dart";
+import "package:gharsa/features/product_details/data/repositories/product_details_repository_impl.dart";
+import "package:gharsa/features/product_details/domain/repositories/product_details_repository.dart";
+import "package:gharsa/features/product_details/domain/use_cases/get_product_details_use_case.dart";
+import "package:gharsa/features/product_details/presentation/cubit/product_details_cubit.dart";
 import "package:gharsa/features/root/cubit/root_cubit.dart";
+import "package:gharsa/features/search/data/data_sources/search_remote_data_source.dart";
+import "package:gharsa/features/search/data/repositories/search_repository_impl.dart";
+import "package:gharsa/features/search/domain/repositories/search_repository.dart";
+import "package:gharsa/features/search/domain/use_cases/search_products_use_case.dart";
+import "package:gharsa/features/search/presentation/cubit/search_cubit.dart";
 import "package:gharsa/features/signup/data/data_sources/sign_up_remote_data_source.dart";
 import "package:gharsa/features/signup/data/repositories/sign_up_repository_impl.dart";
 import "package:gharsa/features/signup/domain/repositories/sign_up_repository.dart";
@@ -42,6 +53,7 @@ Future<void> setupDependencies() async {
   // Core Services
   final sharedPreferences = await SharedPreferences.getInstance();
   getIt.registerSingleton<SharedPreferences>(sharedPreferences);
+  SessionHelper.initProfileImage();
 
   getIt.registerLazySingleton<FlutterSecureStorage>(
     () => const FlutterSecureStorage(),
@@ -71,6 +83,12 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<CategoriesRemoteDataSource>(
     () => CategoriesRemoteDataSourceImpl(getIt<Dio>()),
   );
+  getIt.registerLazySingleton<SearchRemoteDataSource>(
+    () => SearchRemoteDataSourceImpl(getIt<Dio>()),
+  );
+  getIt.registerLazySingleton<ProductDetailsRemoteDataSource>(
+    () => ProductDetailsRemoteDataSourceImpl(getIt<Dio>()),
+  );
 
   // Repositories
   getIt.registerLazySingleton<LoginRepository>(
@@ -87,6 +105,12 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<CategoriesRepository>(
     () => CategoriesRepositoryImpl(getIt<CategoriesRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<SearchRepository>(
+    () => SearchRepositoryImpl(getIt<SearchRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<ProductDetailsRepository>(
+    () => ProductDetailsRepositoryImpl(getIt<ProductDetailsRemoteDataSource>()),
   );
 
   // Use Cases
@@ -111,6 +135,12 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<GetCategoryProductsUseCase>(
     () => GetCategoryProductsUseCase(getIt<CategoriesRepository>()),
   );
+  getIt.registerLazySingleton<SearchProductsUseCase>(
+    () => SearchProductsUseCase(getIt<SearchRepository>()),
+  );
+  getIt.registerLazySingleton<GetProductDetailsUseCase>(
+    () => GetProductDetailsUseCase(getIt<ProductDetailsRepository>()),
+  );
 
   // Cubits
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUseCase>()));
@@ -130,5 +160,11 @@ Future<void> setupDependencies() async {
   );
   getIt.registerFactory<CategoryProductsCubit>(
     () => CategoryProductsCubit(getIt<GetCategoryProductsUseCase>()),
+  );
+  getIt.registerFactory<SearchCubit>(
+    () => SearchCubit(getIt<SearchProductsUseCase>()),
+  );
+  getIt.registerFactory<ProductDetailsCubit>(
+    () => ProductDetailsCubit(getIt<GetProductDetailsUseCase>()),
   );
 }

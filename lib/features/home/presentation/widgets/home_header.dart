@@ -6,6 +6,7 @@ import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
+import "package:gharsa/core/widgets/profile_avatar.dart";
 
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key, this.onProfileTap});
@@ -76,15 +77,7 @@ class HomeHeader extends StatelessWidget {
         ),
         GestureDetector(
           onTap: onProfileTap,
-          child: Container(
-            width: 40.w,
-            height: 40.h,
-            decoration: const BoxDecoration(
-              color: AppColors.primaryColor,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(Icons.person, color: AppColors.white, size: 24.sp),
-          ),
+          child: ProfileAvatar(radius: 20.r),
         ),
       ],
     );

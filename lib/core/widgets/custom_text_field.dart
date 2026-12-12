@@ -48,6 +48,12 @@ class CustomTextFormField extends StatefulWidget {
   /// Controls auto validation behavior
   final AutovalidateMode autovalidateMode;
 
+  /// Whether the field is read-only
+  final bool readOnly;
+
+  /// Whether the field is enabled
+  final bool enabled;
+
   const CustomTextFormField({
     super.key,
     required this.controller,
@@ -60,6 +66,8 @@ class CustomTextFormField extends StatefulWidget {
     this.maxLength,
     this.inputFormatters,
     this.autovalidateMode = .onUserInteraction,
+    this.readOnly = false,
+    this.enabled = true,
   });
 
   @override
@@ -175,6 +183,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
       textDirection: .rtl,
       child: TextFormField(
         controller: widget.controller,
+        readOnly: widget.readOnly,
+        enabled: widget.enabled,
 
         /// Use custom validator if provided, otherwise fallback to default validator
         validator: widget.validator ?? _defaultValidator,

@@ -1,5 +1,6 @@
 import "dart:async";
 
+import "package:flutter/foundation.dart";
 import "package:gharsa/core/helpers/constants/storage_keys.dart";
 import "package:gharsa/core/helpers/shared_reference_helpers/secure_storage_helper.dart";
 import "package:gharsa/core/helpers/shared_reference_helpers/shared_pref_helper.dart";
@@ -10,6 +11,20 @@ class SessionHelper {
   static String? _inMemoryToken;
   static String? _inMemoryUserName;
   static String? _inMemoryUserEmail;
+
+  static final ValueNotifier<String> profileImageNotifier =
+      ValueNotifier<String>("");
+
+  static void initProfileImage() {
+    profileImageNotifier.value = SharedPrefHelper.getString(
+      StorageKeys.profileImagePath,
+    );
+  }
+
+  static Future<void> saveProfileImage(String path) async {
+    await SharedPrefHelper.setData(StorageKeys.profileImagePath, path);
+    profileImageNotifier.value = path;
+  }
 
   static final StreamController<void> _sessionExpiredController =
       StreamController<void>.broadcast();
@@ -84,9 +99,11 @@ class SessionHelper {
     _inMemoryToken = null;
     _inMemoryUserName = null;
     _inMemoryUserEmail = null;
+    profileImageNotifier.value = "";
     await SharedPrefHelper.removeData(StorageKeys.rememberMe);
     await SharedPrefHelper.removeData(StorageKeys.userEmail);
     await SharedPrefHelper.removeData(StorageKeys.userName);
+    await SharedPrefHelper.removeData(StorageKeys.profileImagePath);
     await SecureStorageHelper.clearAll();
   }
 }
