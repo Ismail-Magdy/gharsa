@@ -8,6 +8,8 @@ class SessionHelper {
   SessionHelper._();
 
   static String? _inMemoryToken;
+  static String? _inMemoryUserName;
+  static String? _inMemoryUserEmail;
 
   static final StreamController<void> _sessionExpiredController =
       StreamController<void>.broadcast();
@@ -20,6 +22,20 @@ class SessionHelper {
 
   static bool get rememberMe {
     return SharedPrefHelper.getBool(StorageKeys.rememberMe);
+  }
+
+  static String get displayName {
+    if (_inMemoryUserName != null && _inMemoryUserName!.trim().isNotEmpty) {
+      return _inMemoryUserName!;
+    }
+    return SharedPrefHelper.getString(StorageKeys.userName);
+  }
+
+  static String get email {
+    if (_inMemoryUserEmail != null && _inMemoryUserEmail!.trim().isNotEmpty) {
+      return _inMemoryUserEmail!;
+    }
+    return SharedPrefHelper.getString(StorageKeys.userEmail);
   }
 
   static Future<String> getToken() async {
@@ -49,9 +65,13 @@ class SessionHelper {
 
   static Future<void> saveSession({
     required String token,
+    String? displayName,
+    String? email,
     bool rememberMe = true,
   }) async {
     _inMemoryToken = token;
+    _inMemoryUserName = displayName;
+    _inMemoryUserEmail = email;
     await SharedPrefHelper.setData(StorageKeys.rememberMe, rememberMe);
     if (rememberMe) {
       await SecureStorageHelper.setString(StorageKeys.userToken, token);
@@ -62,6 +82,8 @@ class SessionHelper {
 
   static Future<void> clearSession() async {
     _inMemoryToken = null;
+    _inMemoryUserName = null;
+    _inMemoryUserEmail = null;
     await SharedPrefHelper.removeData(StorageKeys.rememberMe);
     await SharedPrefHelper.removeData(StorageKeys.userEmail);
     await SharedPrefHelper.removeData(StorageKeys.userName);

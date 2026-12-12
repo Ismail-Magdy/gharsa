@@ -8,7 +8,7 @@ import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
 
-class ProductCard extends StatelessWidget {
+class ProductCard extends StatefulWidget {
   const ProductCard({
     super.key,
     required this.product,
@@ -23,9 +23,19 @@ class ProductCard extends StatelessWidget {
   final VoidCallback? onFavoriteTap;
 
   @override
+  State<ProductCard> createState() => _ProductCardState();
+}
+
+class _ProductCardState extends State<ProductCard> {
+  bool _isAddedToCart = false;
+
+  @override
   Widget build(BuildContext context) {
+    final product = widget.product;
+    final isFavorite = widget.isFavorite;
+
     return GestureDetector(
-      onTap: onTap,
+      onTap: widget.onTap,
       child: Container(
         decoration: BoxDecoration(
           color: AppColors.productCardBg,
@@ -36,31 +46,58 @@ class ProductCard extends StatelessWidget {
           crossAxisAlignment: .stretch,
           children: [
             Expanded(
-              child: ClipRRect(
-                borderRadius: .vertical(top: .circular(14.r)),
-                child: product.imageCover.isNotEmpty
-                    ? CachedNetworkImage(
-                        imageUrl: product.imageCover,
-                        fit: .cover,
-                        placeholder: (_, _) =>
-                            const Center(child: CupertinoActivityIndicator()),
-                        errorWidget: (_, _, _) => Container(
-                          color: AppColors.lightGrey,
-                          child: Icon(
-                            Icons.image_not_supported_outlined,
-                            color: AppColors.grey,
-                            size: 28.sp,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ClipRRect(
+                    borderRadius: .vertical(top: .circular(14.r)),
+                    child: product.imageCover.isNotEmpty
+                        ? CachedNetworkImage(
+                            imageUrl: product.imageCover,
+                            fit: .cover,
+                            placeholder: (_, _) => const Center(
+                              child: CupertinoActivityIndicator(),
+                            ),
+                            errorWidget: (_, _, _) => Container(
+                              color: AppColors.lightGrey,
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                color: AppColors.grey,
+                                size: 28.sp,
+                              ),
+                            ),
+                          )
+                        : Container(
+                            color: AppColors.lightGrey,
+                            child: Icon(
+                              Icons.eco_outlined,
+                              color: AppColors.primaryColor,
+                              size: 32.sp,
+                            ),
                           ),
-                        ),
-                      )
-                    : Container(
-                        color: AppColors.lightGrey,
-                        child: Icon(
-                          Icons.eco_outlined,
+                  ),
+                  Positioned(
+                    top: 8.h,
+                    left: 8.w,
+                    child: GestureDetector(
+                      onTap: () =>
+                          setState(() => _isAddedToCart = !_isAddedToCart),
+                      child: Container(
+                        width: 28.w,
+                        height: 28.h,
+                        decoration: const BoxDecoration(
                           color: AppColors.primaryColor,
-                          size: 32.sp,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          _isAddedToCart ? Icons.check : Icons.add,
+                          color: AppColors.white,
+                          size: 18.sp,
                         ),
                       ),
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -79,7 +116,7 @@ class ProductCard extends StatelessWidget {
                         overflow: .ellipsis,
                         style: TextStyle(
                           fontFamily: AppFonts.cairo,
-                          fontSize: 13.sp,
+                          fontSize: 14.sp,
                           fontWeight: FontWeightHelper.bold,
                           color: AppColors.black,
                         ),
@@ -91,7 +128,7 @@ class ProductCard extends StatelessWidget {
                         overflow: .ellipsis,
                         style: TextStyle(
                           fontFamily: AppFonts.cairo,
-                          fontSize: 11.sp,
+                          fontSize: 12.sp,
                           fontWeight: FontWeightHelper.medium,
                           color: AppColors.darkGrey,
                         ),
@@ -102,7 +139,7 @@ class ProductCard extends StatelessWidget {
                   Spacer(),
 
                   GestureDetector(
-                    onTap: onFavoriteTap,
+                    onTap: widget.onFavoriteTap,
                     child: Container(
                       width: 32.w,
                       height: 32.h,

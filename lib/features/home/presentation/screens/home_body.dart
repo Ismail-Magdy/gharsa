@@ -38,7 +38,11 @@ class HomeBody extends StatelessWidget {
           verticalSpace(16),
           const HomePromoBanner(),
           verticalSpace(16),
-          const HomeSearchBar(),
+          HomeSearchBar(
+            onFilterTap: () => context
+                .findRootAncestorStateOfType<ScaffoldState>()
+                ?.openDrawer(),
+          ),
           verticalSpace(20),
           HomeCategoriesSection(
             categories: categories,
