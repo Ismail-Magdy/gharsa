@@ -39,6 +39,9 @@ class HomeBody extends StatelessWidget {
           const HomePromoBanner(),
           verticalSpace(16),
           HomeSearchBar(
+            onSearchTap: () => context.pushNamed(Routes.searchScreen),
+            onNotificationTap: () =>
+                context.pushNamed(Routes.notificationsScreen),
             onFilterTap: () => context
                 .findRootAncestorStateOfType<ScaffoldState>()
                 ?.openDrawer(),
@@ -60,6 +63,10 @@ class HomeBody extends StatelessWidget {
             products: products,
             favoriteIds: favoriteIds,
             onFavoriteTap: onFavoriteTap,
+            onProductTap: (product) => context.pushNamed(
+              Routes.productDetailsScreen,
+              arguments: product.id,
+            ),
           ),
           verticalSpace(100),
         ],

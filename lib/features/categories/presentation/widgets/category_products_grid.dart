@@ -1,6 +1,8 @@
 import "package:flutter/cupertino.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:gharsa/core/helpers/extensions/navigation_extension.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
+import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/product_card.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 
@@ -40,6 +42,10 @@ class CategoryProductsGrid extends StatelessWidget {
               return ProductCard(
                 product: product,
                 isFavorite: favoriteIds.contains(product.id),
+                onTap: () => context.pushNamed(
+                  Routes.productDetailsScreen,
+                  arguments: product.id,
+                ),
                 onFavoriteTap: () => onFavoriteTap?.call(product.id),
               );
             }, childCount: products.length),

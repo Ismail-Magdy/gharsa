@@ -10,13 +10,20 @@ import "package:gharsa/features/categories/presentation/cubit/categories_cubit.d
 import "package:gharsa/features/categories/presentation/cubit/category_products_cubit.dart";
 import "package:gharsa/features/categories/presentation/screens/all_categories_screen.dart";
 import "package:gharsa/features/categories/presentation/screens/category_products_screen.dart";
+import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/features/home/presentation/cubit/home_cubit.dart";
 import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
 import "package:gharsa/features/login/presentation/screens/login_screen.dart";
+import "package:gharsa/features/notifications/presentation/screens/notifications_screen.dart";
 import "package:gharsa/features/on_boarding/screens/auth_entry_screen.dart";
 import "package:gharsa/features/on_boarding/screens/on_boarding_screen.dart";
+import "package:gharsa/features/product_details/presentation/cubit/product_details_cubit.dart";
+import "package:gharsa/features/product_details/presentation/screens/product_details_screen.dart";
+import "package:gharsa/features/profile/presentation/screens/profile_screen.dart";
 import "package:gharsa/features/root/cubit/root_cubit.dart";
 import "package:gharsa/features/root/screens/root_screen.dart";
+import "package:gharsa/features/search/presentation/cubit/search_cubit.dart";
+import "package:gharsa/features/search/presentation/screens/search_screen.dart";
 import "package:gharsa/features/signup/presentation/cubit/sign_up_cubit.dart";
 import "package:gharsa/features/signup/presentation/screens/sign_up_screen.dart";
 import "package:gharsa/features/splash/screens/splash_screen.dart";
@@ -99,6 +106,44 @@ class AppRouter {
           builder: (_) => BlocProvider(
             create: (_) => getIt<BestSellerCubit>()..getBestSellerProducts(),
             child: const BestSellerScreen(),
+          ),
+        );
+
+      /// Notifications Screen
+      case Routes.notificationsScreen:
+        return MaterialPageRoute(builder: (_) => const NotificationsScreen());
+
+      /// Profile Screen
+      case Routes.profileScreen:
+        return MaterialPageRoute(
+          builder: (_) => const ProfileScreen(showBackButton: true),
+        );
+
+      /// Search Screen
+      case Routes.searchScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<SearchCubit>(),
+            child: const SearchScreen(),
+          ),
+        );
+
+      /// Product Details Screen
+      case Routes.productDetailsScreen:
+        final args = settings.arguments;
+        final int? productId = switch (args) {
+          int id => id,
+          ProductEntity(:final id) => id,
+          _ => null,
+        };
+        if (productId == null) {
+          return MaterialPageRoute(builder: (_) => const UnknownRouteScreen());
+        }
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) =>
+                getIt<ProductDetailsCubit>()..getProductDetails(productId),
+            child: ProductDetailsScreen(productId: productId),
           ),
         );
 

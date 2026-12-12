@@ -33,4 +33,6 @@ abstract class AppColors {
   static const Color promoBadgeYellow = Color(0xFFF3BA38);
   static const Color favoriteRed = Color(0xFFE53935);
   static const Color searchBorderGrey = Color(0xFFE0E0E0);
+  static const Color detailsContainerBg = Color(0xFFE8F3E8);
+  static const Color discountBadgeRed = Color(0xFFE55353);
 }

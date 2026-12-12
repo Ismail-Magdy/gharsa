@@ -10,10 +10,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     required this.text,
     this.color,
     this.backgroundColor,
+    this.leadingIcon,
   });
   final String text;
   final Color? color;
   final Color? backgroundColor;
+  final IconData? leadingIcon;
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -27,7 +29,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: GestureDetector(
         onTap: () => context.pop(),
         child: Icon(
-          Icons.arrow_back_ios_new,
+          leadingIcon ?? Icons.arrow_back_ios_new,
           color: color ?? AppColors.primaryColor,
         ),
       ),
