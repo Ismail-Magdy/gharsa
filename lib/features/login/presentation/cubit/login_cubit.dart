@@ -22,6 +22,8 @@ class LoginCubit extends Cubit<LoginState> {
       case ApiSuccess(:final data):
         await SessionHelper.saveSession(
           token: data.token,
+          displayName: data.displayName,
+          email: data.email,
           rememberMe: params.rememberMe,
         );
         if (params.rememberMe) {
