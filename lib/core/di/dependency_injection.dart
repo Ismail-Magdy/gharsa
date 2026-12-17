@@ -5,6 +5,7 @@ import "package:internet_connection_checker_plus/internet_connection_checker_plu
 import "package:shared_preferences/shared_preferences.dart";
 
 import "package:gharsa/core/helpers/shared_reference_helpers/session_helper.dart";
+import "package:gharsa/core/networking/connectivity/connectivity_cubit.dart";
 import "package:gharsa/core/networking/remote/dio_factory.dart";
 import "package:gharsa/core/networking/remote/network_info.dart";
 import "package:gharsa/features/best_seller/data/data_sources/best_seller_remote_data_source.dart";
@@ -77,6 +78,9 @@ Future<void> setupDependencies() async {
 
   getIt.registerLazySingleton<NetworkInfo>(
     () => NetworkInfoImpl(InternetConnection()),
+  );
+  getIt.registerLazySingleton<ConnectivityCubit>(
+    () => ConnectivityCubit(getIt<NetworkInfo>()),
   );
 
   // Data Sources
