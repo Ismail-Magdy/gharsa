@@ -6,6 +6,8 @@ import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/unknown_route_screen.dart";
 import "package:gharsa/features/best_seller/presentation/cubit/best_seller_cubit.dart";
 import "package:gharsa/features/best_seller/presentation/screens/best_seller_screen.dart";
+import "package:gharsa/features/cart/presentation/cubit/cart_cubit.dart";
+import "package:gharsa/features/cart/presentation/screens/order_confirmed_screen.dart";
 import "package:gharsa/features/categories/presentation/cubit/categories_cubit.dart";
 import "package:gharsa/features/categories/presentation/cubit/category_products_cubit.dart";
 import "package:gharsa/features/categories/presentation/screens/all_categories_screen.dart";
@@ -75,6 +77,7 @@ class AppRouter {
               BlocProvider.value(
                 value: getIt<FavoritesCubit>()..loadFavorites(),
               ),
+              BlocProvider.value(value: getIt<CartCubit>()..loadCart()),
             ],
             child: const RootScreen(),
           ),
@@ -104,6 +107,7 @@ class AppRouter {
                       ..getCategoryProducts(args.categoryId),
               ),
               BlocProvider.value(value: getIt<FavoritesCubit>()),
+              BlocProvider.value(value: getIt<CartCubit>()),
             ],
             child: CategoryProductsScreen(args: args),
           ),
@@ -119,6 +123,7 @@ class AppRouter {
                     getIt<BestSellerCubit>()..getBestSellerProducts(),
               ),
               BlocProvider.value(value: getIt<FavoritesCubit>()),
+              BlocProvider.value(value: getIt<CartCubit>()),
             ],
             child: const BestSellerScreen(),
           ),
@@ -141,6 +146,7 @@ class AppRouter {
             providers: [
               BlocProvider(create: (_) => getIt<SearchCubit>()),
               BlocProvider.value(value: getIt<FavoritesCubit>()),
+              BlocProvider.value(value: getIt<CartCubit>()),
             ],
             child: const SearchScreen(),
           ),
@@ -165,10 +171,15 @@ class AppRouter {
                     getIt<ProductDetailsCubit>()..getProductDetails(productId),
               ),
               BlocProvider.value(value: getIt<FavoritesCubit>()),
+              BlocProvider.value(value: getIt<CartCubit>()),
             ],
             child: ProductDetailsScreen(productId: productId),
           ),
         );
+
+      /// Order Confirmed Screen
+      case Routes.orderConfirmedScreen:
+        return MaterialPageRoute(builder: (_) => const OrderConfirmedScreen());
 
       /// Unknown Route Screen
       case Routes.unknownRouteScreen:
