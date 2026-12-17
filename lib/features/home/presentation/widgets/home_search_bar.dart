@@ -24,11 +24,11 @@ class HomeSearchBar extends StatelessWidget {
     return Row(
       children: [
         ActionIconBox(
-          onTap: onNotificationTap,
-          child: Icon(
-            Icons.notifications_none_rounded,
-            color: AppColors.darkGrey,
-            size: 22.sp,
+          onTap: onFilterTap,
+          child: SvgPicture.asset(
+            AppAssets.filterIcon,
+            width: 20.w,
+            height: 20.h,
           ),
         ),
         horizontalSpace(10),
@@ -62,11 +62,11 @@ class HomeSearchBar extends StatelessWidget {
         ),
         horizontalSpace(10),
         ActionIconBox(
-          onTap: onFilterTap,
-          child: SvgPicture.asset(
-            AppAssets.filterIcon,
-            width: 20.w,
-            height: 20.h,
+          onTap: onNotificationTap,
+          child: Icon(
+            Icons.notifications_none_rounded,
+            color: AppColors.darkGrey,
+            size: 22.sp,
           ),
         ),
       ],
