@@ -1,10 +1,8 @@
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gharsa/core/theming/app_colors.dart";
-import "package:gharsa/core/theming/app_fonts.dart";
-import "package:gharsa/core/theming/font_weight_helper.dart";
 import "package:gharsa/core/widgets/exit_confirmation_wrapper.dart";
+import "package:gharsa/features/cart/presentation/screens/cart_screen.dart";
 import "package:gharsa/features/favorites/presentation/screens/favorites_screen.dart";
 import "package:gharsa/features/home/presentation/screens/home_screen.dart";
 import "package:gharsa/features/home/presentation/widgets/custom_home_drawer.dart";
@@ -34,13 +32,13 @@ class RootScreen extends StatelessWidget {
                   index: currentIndex,
                   children: const [
                     HomeScreen(),
-                    _PlaceholderTabScreen(title: "Cart Screen"),
+                    CartScreen(),
                     FavoritesScreen(),
                     ProfileScreen(),
                   ],
                 ),
                 Align(
-                  alignment: Alignment.bottomCenter,
+                  alignment: .bottomCenter,
                   child: RootBottomNavBar(
                     currentIndex: currentIndex,
                     onTabSelected: context.read<RootCubit>().changeTab,
@@ -49,27 +47,6 @@ class RootScreen extends StatelessWidget {
               ],
             );
           },
-        ),
-      ),
-    );
-  }
-}
-
-class _PlaceholderTabScreen extends StatelessWidget {
-  const _PlaceholderTabScreen({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        title,
-        style: TextStyle(
-          fontFamily: AppFonts.cairo,
-          fontSize: 20.sp,
-          fontWeight: FontWeightHelper.bold,
-          color: AppColors.primaryColor,
         ),
       ),
     );

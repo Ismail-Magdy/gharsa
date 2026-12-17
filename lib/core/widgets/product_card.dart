@@ -3,6 +3,8 @@ import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:gharsa/features/cart/presentation/cubit/cart_cubit.dart";
+import "package:gharsa/features/cart/presentation/cubit/cart_state.dart";
 import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
 import "package:gharsa/features/favorites/presentation/cubit/favorites_state.dart";
 import "package:gharsa/features/favorites/presentation/widgets/favorite_button.dart";
@@ -41,10 +43,19 @@ class _ProductCardState extends State<ProductCard> {
     }
   }
 
+  CartCubit? _maybeCartCubit(BuildContext context) {
+    try {
+      return context.read<CartCubit>();
+    } on Object {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
     final favoritesCubit = _maybeFavoritesCubit(context);
+    final cartCubit = _maybeCartCubit(context);
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -91,23 +102,23 @@ class _ProductCardState extends State<ProductCard> {
                   Positioned(
                     top: 8.h,
                     left: 8.w,
-                    child: GestureDetector(
-                      onTap: () =>
-                          setState(() => _isAddedToCart = !_isAddedToCart),
-                      child: Container(
-                        width: 28.w,
-                        height: 28.h,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primaryColor,
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(
-                          _isAddedToCart ? Icons.check : Icons.add,
-                          color: AppColors.white,
-                          size: 18.sp,
-                        ),
-                      ),
-                    ),
+                    child: cartCubit != null
+                        ? BlocBuilder<CartCubit, CartState>(
+                            bloc: cartCubit,
+                            builder: (context, _) {
+                              final inCart = cartCubit.isInCart(product.id);
+                              return _CartToggleButton(
+                                isInCart: inCart,
+                                onTap: () => cartCubit.toggleCartItem(product),
+                              );
+                            },
+                          )
+                        : _CartToggleButton(
+                            isInCart: _isAddedToCart,
+                            onTap: () => setState(
+                              () => _isAddedToCart = !_isAddedToCart,
+                            ),
+                          ),
                   ),
                 ],
               ),
@@ -172,6 +183,33 @@ class _ProductCardState extends State<ProductCard> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CartToggleButton extends StatelessWidget {
+  const _CartToggleButton({required this.isInCart, required this.onTap});
+
+  final bool isInCart;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 28.w,
+        height: 28.h,
+        decoration: const BoxDecoration(
+          color: AppColors.primaryColor,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          isInCart ? CupertinoIcons.checkmark : CupertinoIcons.plus,
+          color: AppColors.white,
+          size: 16.sp,
         ),
       ),
     );

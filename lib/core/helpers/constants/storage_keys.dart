@@ -6,6 +6,7 @@ abstract class StorageKeys {
   static const String rememberMe = "rememberMe";
   static const String profileImagePath = "profileImagePath";
   static const String favorites = "favorites";
+  static const String cartItems = "cartItems";
 
   // SecureStorage Keys
   static const String userToken = "userToken";

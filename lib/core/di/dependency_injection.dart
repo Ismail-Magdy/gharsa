@@ -12,6 +12,12 @@ import "package:gharsa/features/best_seller/data/repositories/best_seller_reposi
 import "package:gharsa/features/best_seller/domain/repositories/best_seller_repository.dart";
 import "package:gharsa/features/best_seller/domain/use_cases/get_best_seller_products_use_case.dart";
 import "package:gharsa/features/best_seller/presentation/cubit/best_seller_cubit.dart";
+import "package:gharsa/features/cart/data/data_sources/cart_local_data_source.dart";
+import "package:gharsa/features/cart/data/repositories/cart_repository_impl.dart";
+import "package:gharsa/features/cart/domain/repositories/cart_repository.dart";
+import "package:gharsa/features/cart/domain/use_cases/get_cart_items_use_case.dart";
+import "package:gharsa/features/cart/domain/use_cases/save_cart_items_use_case.dart";
+import "package:gharsa/features/cart/presentation/cubit/cart_cubit.dart";
 import "package:gharsa/features/categories/data/data_sources/categories_remote_data_source.dart";
 import "package:gharsa/features/categories/data/repositories/categories_repository_impl.dart";
 import "package:gharsa/features/categories/domain/repositories/categories_repository.dart";
@@ -98,6 +104,9 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<FavoritesLocalDataSource>(
     () => const FavoritesLocalDataSourceImpl(),
   );
+  getIt.registerLazySingleton<CartLocalDataSource>(
+    () => const CartLocalDataSourceImpl(),
+  );
 
   // Repositories
   getIt.registerLazySingleton<LoginRepository>(
@@ -123,6 +132,9 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<FavoritesRepository>(
     () => FavoritesRepositoryImpl(getIt<FavoritesLocalDataSource>()),
+  );
+  getIt.registerLazySingleton<CartRepository>(
+    () => CartRepositoryImpl(getIt<CartLocalDataSource>()),
   );
 
   // Use Cases
@@ -159,6 +171,12 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<ToggleFavoriteUseCase>(
     () => ToggleFavoriteUseCase(getIt<FavoritesRepository>()),
   );
+  getIt.registerLazySingleton<GetCartItemsUseCase>(
+    () => GetCartItemsUseCase(getIt<CartRepository>()),
+  );
+  getIt.registerLazySingleton<SaveCartItemsUseCase>(
+    () => SaveCartItemsUseCase(getIt<CartRepository>()),
+  );
 
   // Cubits
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUseCase>()));
@@ -190,5 +208,9 @@ Future<void> setupDependencies() async {
       getIt<GetFavoritesUseCase>(),
       getIt<ToggleFavoriteUseCase>(),
     ),
+  );
+  getIt.registerLazySingleton<CartCubit>(
+    () =>
+        CartCubit(getIt<GetCartItemsUseCase>(), getIt<SaveCartItemsUseCase>()),
   );
 }
