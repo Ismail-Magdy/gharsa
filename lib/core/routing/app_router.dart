@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gharsa/core/di/dependency_injection.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/widgets/unknown_route_screen.dart";
+import "package:gharsa/features/about_us/presentation/screens/about_us_screen.dart";
 import "package:gharsa/features/best_seller/presentation/cubit/best_seller_cubit.dart";
 import "package:gharsa/features/best_seller/presentation/screens/best_seller_screen.dart";
 import "package:gharsa/features/cart/presentation/cubit/cart_cubit.dart";
@@ -132,6 +133,10 @@ class AppRouter {
       /// Notifications Screen
       case Routes.notificationsScreen:
         return MaterialPageRoute(builder: (_) => const NotificationsScreen());
+
+      /// About Us Screen
+      case Routes.aboutUsScreen:
+        return MaterialPageRoute(builder: (_) => const AboutUsScreen());
 
       /// Profile Screen
       case Routes.profileScreen:

@@ -28,6 +28,7 @@ dependencies:
   # Connectivity
   flutter_offline: ^6.0.0
   internet_connection_checker_plus: ^3.1.2
+  connectivity_plus: ^7.0.0
 
   # Local Storage
   shared_preferences: ^2.5.6

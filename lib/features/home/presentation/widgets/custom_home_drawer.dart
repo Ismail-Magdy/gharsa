@@ -227,13 +227,7 @@ class CustomHomeDrawer extends StatelessWidget {
                     rootNavigator: true,
                   ).context;
                   context.pop();
-                  showFeedbackDialog(
-                    rootContext,
-                    icon: CupertinoIcons.info,
-                    color: AppColors.warning,
-                    title: "قريباً",
-                    message: "هذه الميزة ستتوفر قريباً",
-                  );
+                  rootContext.pushNamed(Routes.aboutUsScreen);
                 },
               ),
               const Spacer(),

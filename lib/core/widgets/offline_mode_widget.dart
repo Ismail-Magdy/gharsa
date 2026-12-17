@@ -1,11 +1,16 @@
+import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
+import "package:gharsa/core/widgets/custom_button.dart";
 
 /// Shown when the internet connection is lost.
 class OfflineModeWidget extends StatelessWidget {
-  const OfflineModeWidget({super.key});
+  const OfflineModeWidget({super.key, this.onRetry, this.isChecking = false});
+
+  final VoidCallback? onRetry;
+  final bool isChecking;
 
   @override
   Widget build(BuildContext context) {
@@ -19,12 +24,6 @@ class OfflineModeWidget extends StatelessWidget {
               mainAxisAlignment: .center,
               crossAxisAlignment: .center,
               children: [
-                // Placeholder Until The App Animation Is Added
-                // Lottie.asset(
-                //   "assets/lottie/offline_mode.json",
-                //   height: 250.h,
-                //   fit: .contain,
-                // ),
                 Icon(
                   Icons.wifi_off_rounded,
                   size: 100.sp,
@@ -55,6 +54,13 @@ class OfflineModeWidget extends StatelessWidget {
                     height: 1.5.h,
                   ),
                 ),
+                if (onRetry != null) ...[
+                  verticalSpace(28),
+                  if (isChecking)
+                    const CupertinoActivityIndicator()
+                  else
+                    CustomButton(text: "إعادة المحاولة", onPressed: onRetry),
+                ],
               ],
             ),
           ),
