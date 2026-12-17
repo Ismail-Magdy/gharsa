@@ -1,6 +1,6 @@
 import "dart:ui";
 
-import "package:flutter/material.dart";
+import "package:flutter/cupertino.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:flutter_svg/flutter_svg.dart";
 import "package:gharsa/core/helpers/constants/app_assets.dart";
@@ -62,17 +62,27 @@ class RootBottomNavBar extends StatelessWidget {
                         horizontal: 12.w,
                         vertical: 4.h,
                       ),
-                      child: SvgPicture.asset(
-                        _icons[index],
-                        width: 24.w,
-                        height: 24.h,
-                        colorFilter: ColorFilter.mode(
-                          isSelected
-                              ? AppColors.primaryColor
-                              : AppColors.unselectedTabGrey,
-                          BlendMode.srcIn,
-                        ),
-                      ),
+                      child: index == 2
+                          ? Icon(
+                              isSelected
+                                  ? CupertinoIcons.heart_fill
+                                  : CupertinoIcons.heart,
+                              size: 24.sp,
+                              color: isSelected
+                                  ? AppColors.primaryColor
+                                  : AppColors.unselectedTabGrey,
+                            )
+                          : SvgPicture.asset(
+                              _icons[index],
+                              width: 24.w,
+                              height: 24.h,
+                              colorFilter: ColorFilter.mode(
+                                isSelected
+                                    ? AppColors.primaryColor
+                                    : AppColors.unselectedTabGrey,
+                                BlendMode.srcIn,
+                              ),
+                            ),
                     ),
                   );
                 }),

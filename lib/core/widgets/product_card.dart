@@ -1,7 +1,11 @@
 import "package:cached_network_image/cached_network_image.dart";
 import "package:flutter/cupertino.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_state.dart";
+import "package:gharsa/features/favorites/presentation/widgets/favorite_button.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
@@ -29,10 +33,18 @@ class ProductCard extends StatefulWidget {
 class _ProductCardState extends State<ProductCard> {
   bool _isAddedToCart = false;
 
+  FavoritesCubit? _maybeFavoritesCubit(BuildContext context) {
+    try {
+      return context.read<FavoritesCubit>();
+    } on Object {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
-    final isFavorite = widget.isFavorite;
+    final favoritesCubit = _maybeFavoritesCubit(context);
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -138,24 +150,24 @@ class _ProductCardState extends State<ProductCard> {
 
                   Spacer(),
 
-                  GestureDetector(
-                    onTap: widget.onFavoriteTap,
-                    child: Container(
-                      width: 32.w,
-                      height: 32.h,
-                      decoration: const BoxDecoration(
-                        color: AppColors.favoriteBtnBg,
-                        shape: .circle,
-                      ),
-                      child: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: isFavorite
-                            ? AppColors.favoriteRed
-                            : AppColors.white,
-                        size: 18.sp,
-                      ),
+                  if (favoritesCubit != null)
+                    BlocBuilder<FavoritesCubit, FavoritesState>(
+                      bloc: favoritesCubit,
+                      builder: (context, _) {
+                        final isFavorite = favoritesCubit.isFavorite(
+                          product.id,
+                        );
+                        return FavoriteButton(
+                          isFavorite: isFavorite,
+                          onTap: () => favoritesCubit.toggleFavorite(product),
+                        );
+                      },
+                    )
+                  else
+                    FavoriteButton(
+                      isFavorite: widget.isFavorite,
+                      onTap: widget.onFavoriteTap,
                     ),
-                  ),
                 ],
               ),
             ),

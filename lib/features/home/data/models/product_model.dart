@@ -35,6 +35,24 @@ class ProductModel {
     );
   }
 
+  factory ProductModel.fromEntity(ProductEntity entity) {
+    return ProductModel(
+      id: entity.id,
+      name: entity.name,
+      discount: entity.discount,
+      description: entity.description,
+      categoryName: entity.categoryName,
+      categoryId: entity.categoryId,
+      price: entity.price,
+      quantity: entity.quantity,
+      imageCover: entity.imageCover,
+      isActive: entity.isActive,
+      orderedDate: entity.orderedDate,
+      harvestDate: entity.harvestDate,
+      traderName: entity.traderName,
+    );
+  }
+
   final int id;
   final String name;
   final double discount;
@@ -48,6 +66,24 @@ class ProductModel {
   final String orderedDate;
   final String harvestDate;
   final String traderName;
+
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "name": name,
+      "discount": discount,
+      "description": description,
+      "categoryName": categoryName,
+      "categoryId": categoryId,
+      "price": price,
+      "quantity": quantity,
+      "imageCover": imageCover,
+      "isActive": isActive,
+      "orderedDate": orderedDate,
+      "harvestDate": harvestDate,
+      "traderName": traderName,
+    };
+  }
 
   ProductEntity toEntity() {
     return ProductEntity(

@@ -5,6 +5,7 @@ import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
 import "package:gharsa/core/widgets/exit_confirmation_wrapper.dart";
+import "package:gharsa/features/favorites/presentation/screens/favorites_screen.dart";
 import "package:gharsa/features/home/presentation/screens/home_screen.dart";
 import "package:gharsa/features/home/presentation/widgets/custom_home_drawer.dart";
 import "package:gharsa/features/profile/presentation/screens/profile_screen.dart";
@@ -34,7 +35,7 @@ class RootScreen extends StatelessWidget {
                   children: const [
                     HomeScreen(),
                     _PlaceholderTabScreen(title: "Cart Screen"),
-                    _PlaceholderTabScreen(title: "Chat Screen"),
+                    FavoritesScreen(),
                     ProfileScreen(),
                   ],
                 ),

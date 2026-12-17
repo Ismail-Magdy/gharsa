@@ -11,6 +11,8 @@ import "package:gharsa/core/widgets/custom_app_bar.dart";
 import "package:gharsa/core/widgets/custom_button.dart";
 import "package:gharsa/core/widgets/custom_feedback_dialog.dart";
 import "package:gharsa/core/widgets/error_screen.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_state.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/features/product_details/presentation/cubit/product_details_cubit.dart";
 import "package:gharsa/features/product_details/presentation/cubit/product_details_state.dart";
@@ -63,19 +65,23 @@ class ProductDetailsScreen extends StatelessWidget {
                 isFavorite: false,
               ),
             ),
-            ProductDetailsSuccess(:final product, :final isFavorite) =>
-              _ProductDetailsBody(
-                product: product,
-                isFavorite: isFavorite,
-                onFavoriteTap: () =>
-                    context.read<ProductDetailsCubit>().toggleFavorite(),
-                onBuyTap: () {
-                  showFeedbackDialog(
-                    context,
-                    icon: CupertinoIcons.cart_badge_plus,
-                    color: AppColors.primaryColor,
-                    title: "تمت الإضافة",
-                    message: "تم إضافة المنتج إلى السلة بنجاح",
+            ProductDetailsSuccess(:final product) =>
+              BlocBuilder<FavoritesCubit, FavoritesState>(
+                builder: (context, _) {
+                  final favoritesCubit = context.read<FavoritesCubit>();
+                  return _ProductDetailsBody(
+                    product: product,
+                    isFavorite: favoritesCubit.isFavorite(product.id),
+                    onFavoriteTap: () => favoritesCubit.toggleFavorite(product),
+                    onBuyTap: () {
+                      showFeedbackDialog(
+                        context,
+                        icon: CupertinoIcons.cart_badge_plus,
+                        color: AppColors.primaryColor,
+                        title: "تمت الإضافة",
+                        message: "تم إضافة المنتج إلى السلة بنجاح",
+                      );
+                    },
                   );
                 },
               ),
