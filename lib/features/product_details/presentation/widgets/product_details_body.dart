@@ -272,4 +272,3 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
     );
   }
 }
-// 278

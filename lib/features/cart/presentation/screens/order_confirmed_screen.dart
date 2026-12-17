@@ -19,19 +19,19 @@ class OrderConfirmedScreen extends StatelessWidget {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+            begin: .topCenter,
+            end: .bottomCenter,
             colors: [AppColors.white, AppColors.detailsContainerBg],
           ),
         ),
         child: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            padding: .symmetric(horizontal: 24.w),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: .center,
               children: [
                 Stack(
-                  alignment: Alignment.center,
+                  alignment: .center,
                   children: [
                     Icon(
                       CupertinoIcons.cloud_fill,
@@ -39,7 +39,7 @@ class OrderConfirmedScreen extends StatelessWidget {
                       color: AppColors.primaryColor,
                     ),
                     Padding(
-                      padding: EdgeInsets.only(top: 14.h),
+                      padding: .only(top: 14.h),
                       child: Icon(
                         CupertinoIcons.checkmark_alt,
                         size: 56.sp,
@@ -51,7 +51,7 @@ class OrderConfirmedScreen extends StatelessWidget {
                 verticalSpace(24),
                 Text(
                   "تم تأكيد الطلب بنجاح",
-                  textAlign: TextAlign.center,
+                  textAlign: .center,
                   style: TextStyle(
                     fontFamily: AppFonts.cairo,
                     fontSize: 22.sp,
