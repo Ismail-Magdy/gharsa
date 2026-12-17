@@ -42,16 +42,16 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+          padding: .symmetric(horizontal: 16.w, vertical: 10.h),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: .circular(18.r),
             child: SizedBox(
-              width: double.infinity,
+              width: .infinity,
               height: 230.h,
               child: product.imageCover.isNotEmpty
                   ? CachedNetworkImage(
                       imageUrl: product.imageCover,
-                      fit: BoxFit.cover,
+                      fit: .cover,
                       placeholder: (_, _) =>
                           const Center(child: CupertinoActivityIndicator()),
                       errorWidget: (_, _, _) => Container(
@@ -77,23 +77,23 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
         verticalSpace(8),
         Expanded(
           child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.fromLTRB(20.w, 22.h, 20.w, 20.h),
+            width: .infinity,
+            padding: .fromLTRB(20.w, 22.h, 20.w, 20.h),
             decoration: BoxDecoration(
               color: AppColors.detailsContainerBg,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(26.r)),
+              borderRadius: .vertical(top: .circular(26.r)),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: .stretch,
               children: [
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      crossAxisAlignment: .stretch,
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: .spaceBetween,
+                          crossAxisAlignment: .start,
                           children: [
                             Expanded(
                               child: Text(
@@ -132,7 +132,7 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
                         ),
                         verticalSpace(24),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisAlignment: .center,
                           children: [
                             GestureDetector(
                               onTap: _increment,
@@ -141,7 +141,7 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
                                 height: 32.w,
                                 decoration: const BoxDecoration(
                                   color: AppColors.primaryColor,
-                                  shape: BoxShape.circle,
+                                  shape: .circle,
                                 ),
                                 child: Icon(
                                   CupertinoIcons.plus,
@@ -167,8 +167,8 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
                                 width: 32.w,
                                 height: 32.w,
                                 decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
+                                  shape: .circle,
+                                  border: .all(
                                     color: AppColors.primaryColor,
                                     width: 1.4,
                                   ),
@@ -184,20 +184,17 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
                         ),
                         verticalSpace(24),
                         Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16.w,
-                            vertical: 10.h,
-                          ),
+                          padding: .symmetric(horizontal: 16.w, vertical: 10.h),
                           decoration: BoxDecoration(
                             color: AppColors.white,
-                            borderRadius: BorderRadius.circular(14.r),
-                            border: Border.all(
+                            borderRadius: .circular(14.r),
+                            border: .all(
                               color: AppColors.primaryColor,
                               width: 1,
                             ),
                           ),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: .spaceBetween,
                             children: [
                               Row(
                                 children: [
@@ -205,16 +202,16 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
                                     "عدد العناصر : ",
                                     style: TextStyle(
                                       fontFamily: AppFonts.cairo,
-                                      fontSize: 13.sp,
+                                      fontSize: 15.sp,
                                       fontWeight: FontWeightHelper.semiBold,
                                       color: AppColors.primaryColor,
                                     ),
                                   ),
                                   Container(
-                                    padding: EdgeInsets.all(6.w),
+                                    padding: .all(6.w),
                                     decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
+                                      shape: .circle,
+                                      border: .all(
                                         color: AppColors.primaryColor,
                                       ),
                                     ),
@@ -275,3 +272,4 @@ class _ProductDetailsBodyState extends State<ProductDetailsBody> {
     );
   }
 }
+// 278

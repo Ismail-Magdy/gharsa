@@ -62,5 +62,3 @@ class ProductDetailsScreen extends StatelessWidget {
     );
   }
 }
-
-// 337
