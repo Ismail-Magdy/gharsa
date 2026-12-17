@@ -11,6 +11,8 @@ import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
 import "package:gharsa/core/widgets/custom_app_bar.dart";
 import "package:gharsa/core/widgets/error_screen.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_state.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/features/search/presentation/cubit/search_cubit.dart";
 import "package:gharsa/features/search/presentation/cubit/search_state.dart";
@@ -240,7 +242,6 @@ class _SearchResultsList extends StatelessWidget {
       separatorBuilder: (_, _) => verticalSpace(12),
       itemBuilder: (context, index) {
         final product = products[index];
-        final isFavorite = favoriteIds.contains(product.id);
         return GestureDetector(
           onTap: () => onProductTap?.call(product),
           child: Container(
@@ -333,25 +334,31 @@ class _SearchResultsList extends StatelessWidget {
                     ],
                   ),
                 ),
-                GestureDetector(
-                  onTap: () => onFavoriteTap?.call(product.id),
-                  child: Container(
-                    width: 34.w,
-                    height: 34.w,
-                    decoration: const BoxDecoration(
-                      color: AppColors.favoriteBtnBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      isFavorite
-                          ? CupertinoIcons.heart_fill
-                          : CupertinoIcons.heart,
-                      color: isFavorite
-                          ? AppColors.favoriteRed
-                          : AppColors.white,
-                      size: 18.sp,
-                    ),
-                  ),
+                BlocBuilder<FavoritesCubit, FavoritesState>(
+                  builder: (context, _) {
+                    final favoritesCubit = context.read<FavoritesCubit>();
+                    final isFav = favoritesCubit.isFavorite(product.id);
+                    return GestureDetector(
+                      onTap: () => favoritesCubit.toggleFavorite(product),
+                      child: Container(
+                        width: 34.w,
+                        height: 34.w,
+                        decoration: const BoxDecoration(
+                          color: AppColors.favoriteBtnBg,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          isFav
+                              ? CupertinoIcons.heart_fill
+                              : CupertinoIcons.heart,
+                          color: isFav
+                              ? AppColors.favoriteRed
+                              : AppColors.white,
+                          size: 18.sp,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),

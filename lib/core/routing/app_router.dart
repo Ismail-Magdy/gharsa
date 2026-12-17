@@ -10,6 +10,7 @@ import "package:gharsa/features/categories/presentation/cubit/categories_cubit.d
 import "package:gharsa/features/categories/presentation/cubit/category_products_cubit.dart";
 import "package:gharsa/features/categories/presentation/screens/all_categories_screen.dart";
 import "package:gharsa/features/categories/presentation/screens/category_products_screen.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/features/home/presentation/cubit/home_cubit.dart";
 import "package:gharsa/features/login/presentation/cubit/login_cubit.dart";
@@ -71,6 +72,9 @@ class AppRouter {
             providers: [
               BlocProvider(create: (_) => getIt<RootCubit>()),
               BlocProvider(create: (_) => getIt<HomeCubit>()..loadHomeData()),
+              BlocProvider.value(
+                value: getIt<FavoritesCubit>()..loadFavorites(),
+              ),
             ],
             child: const RootScreen(),
           ),
@@ -92,10 +96,15 @@ class AppRouter {
           return MaterialPageRoute(builder: (_) => const UnknownRouteScreen());
         }
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) =>
-                getIt<CategoryProductsCubit>()
-                  ..getCategoryProducts(args.categoryId),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) =>
+                    getIt<CategoryProductsCubit>()
+                      ..getCategoryProducts(args.categoryId),
+              ),
+              BlocProvider.value(value: getIt<FavoritesCubit>()),
+            ],
             child: CategoryProductsScreen(args: args),
           ),
         );
@@ -103,8 +112,14 @@ class AppRouter {
       /// Best Seller Screen
       case Routes.bestSellerScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) => getIt<BestSellerCubit>()..getBestSellerProducts(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) =>
+                    getIt<BestSellerCubit>()..getBestSellerProducts(),
+              ),
+              BlocProvider.value(value: getIt<FavoritesCubit>()),
+            ],
             child: const BestSellerScreen(),
           ),
         );
@@ -122,8 +137,11 @@ class AppRouter {
       /// Search Screen
       case Routes.searchScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) => getIt<SearchCubit>(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (_) => getIt<SearchCubit>()),
+              BlocProvider.value(value: getIt<FavoritesCubit>()),
+            ],
             child: const SearchScreen(),
           ),
         );
@@ -140,9 +158,14 @@ class AppRouter {
           return MaterialPageRoute(builder: (_) => const UnknownRouteScreen());
         }
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (_) =>
-                getIt<ProductDetailsCubit>()..getProductDetails(productId),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider(
+                create: (_) =>
+                    getIt<ProductDetailsCubit>()..getProductDetails(productId),
+              ),
+              BlocProvider.value(value: getIt<FavoritesCubit>()),
+            ],
             child: ProductDetailsScreen(productId: productId),
           ),
         );

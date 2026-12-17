@@ -19,6 +19,12 @@ import "package:gharsa/features/categories/domain/use_cases/get_all_categories_u
 import "package:gharsa/features/categories/domain/use_cases/get_category_products_use_case.dart";
 import "package:gharsa/features/categories/presentation/cubit/categories_cubit.dart";
 import "package:gharsa/features/categories/presentation/cubit/category_products_cubit.dart";
+import "package:gharsa/features/favorites/data/data_sources/favorites_local_data_source.dart";
+import "package:gharsa/features/favorites/data/repositories/favorites_repository_impl.dart";
+import "package:gharsa/features/favorites/domain/repositories/favorites_repository.dart";
+import "package:gharsa/features/favorites/domain/use_cases/get_favorites_use_case.dart";
+import "package:gharsa/features/favorites/domain/use_cases/toggle_favorite_use_case.dart";
+import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
 import "package:gharsa/features/home/data/data_sources/home_remote_data_source.dart";
 import "package:gharsa/features/home/data/repositories/home_repository_impl.dart";
 import "package:gharsa/features/home/domain/repositories/home_repository.dart";
@@ -89,6 +95,9 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<ProductDetailsRemoteDataSource>(
     () => ProductDetailsRemoteDataSourceImpl(getIt<Dio>()),
   );
+  getIt.registerLazySingleton<FavoritesLocalDataSource>(
+    () => const FavoritesLocalDataSourceImpl(),
+  );
 
   // Repositories
   getIt.registerLazySingleton<LoginRepository>(
@@ -111,6 +120,9 @@ Future<void> setupDependencies() async {
   );
   getIt.registerLazySingleton<ProductDetailsRepository>(
     () => ProductDetailsRepositoryImpl(getIt<ProductDetailsRemoteDataSource>()),
+  );
+  getIt.registerLazySingleton<FavoritesRepository>(
+    () => FavoritesRepositoryImpl(getIt<FavoritesLocalDataSource>()),
   );
 
   // Use Cases
@@ -141,6 +153,12 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<GetProductDetailsUseCase>(
     () => GetProductDetailsUseCase(getIt<ProductDetailsRepository>()),
   );
+  getIt.registerLazySingleton<GetFavoritesUseCase>(
+    () => GetFavoritesUseCase(getIt<FavoritesRepository>()),
+  );
+  getIt.registerLazySingleton<ToggleFavoriteUseCase>(
+    () => ToggleFavoriteUseCase(getIt<FavoritesRepository>()),
+  );
 
   // Cubits
   getIt.registerFactory<LoginCubit>(() => LoginCubit(getIt<LoginUseCase>()));
@@ -166,5 +184,11 @@ Future<void> setupDependencies() async {
   );
   getIt.registerFactory<ProductDetailsCubit>(
     () => ProductDetailsCubit(getIt<GetProductDetailsUseCase>()),
+  );
+  getIt.registerLazySingleton<FavoritesCubit>(
+    () => FavoritesCubit(
+      getIt<GetFavoritesUseCase>(),
+      getIt<ToggleFavoriteUseCase>(),
+    ),
   );
 }
