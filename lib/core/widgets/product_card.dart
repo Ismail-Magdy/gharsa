@@ -5,6 +5,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
 import "package:gharsa/features/favorites/presentation/cubit/favorites_cubit.dart";
 import "package:gharsa/features/favorites/presentation/cubit/favorites_state.dart";
+import "package:gharsa/features/favorites/presentation/widgets/favorite_button.dart";
 import "package:gharsa/features/home/domain/entities/product_entity.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/theming/app_colors.dart";
@@ -156,14 +157,14 @@ class _ProductCardState extends State<ProductCard> {
                         final isFavorite = favoritesCubit.isFavorite(
                           product.id,
                         );
-                        return _FavoriteButton(
+                        return FavoriteButton(
                           isFavorite: isFavorite,
                           onTap: () => favoritesCubit.toggleFavorite(product),
                         );
                       },
                     )
                   else
-                    _FavoriteButton(
+                    FavoriteButton(
                       isFavorite: widget.isFavorite,
                       onTap: widget.onFavoriteTap,
                     ),
@@ -171,33 +172,6 @@ class _ProductCardState extends State<ProductCard> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _FavoriteButton extends StatelessWidget {
-  const _FavoriteButton({required this.isFavorite, this.onTap});
-
-  final bool isFavorite;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: 32.w,
-        height: 32.h,
-        decoration: const BoxDecoration(
-          color: AppColors.favoriteBtnBg,
-          shape: .circle,
-        ),
-        child: Icon(
-          isFavorite ? CupertinoIcons.heart_fill : CupertinoIcons.heart,
-          color: isFavorite ? AppColors.favoriteRed : AppColors.white,
-          size: 18.sp,
         ),
       ),
     );
