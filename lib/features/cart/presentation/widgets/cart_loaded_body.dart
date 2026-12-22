@@ -1,7 +1,6 @@
 import "package:flutter/cupertino.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_screenutil/flutter_screenutil.dart";
-import "package:gharsa/core/helpers/extensions/navigation_extension.dart";
 import "package:gharsa/core/helpers/spacing/spacing.dart";
 import "package:gharsa/core/routing/routes.dart";
 import "package:gharsa/core/theming/app_colors.dart";
@@ -101,9 +100,10 @@ class CartLoadedBody extends StatelessWidget {
               CustomButton(
                 text: "تأكيد",
                 onPressed: () async {
+                  // Capture before clearing: the empty cart swaps this widget out.
+                  final navigator = Navigator.of(context);
                   await context.read<CartCubit>().clearCart();
-                  if (!context.mounted) return;
-                  context.pushNamed(Routes.orderConfirmedScreen);
+                  navigator.pushNamed(Routes.orderConfirmedScreen);
                 },
               ),
 
