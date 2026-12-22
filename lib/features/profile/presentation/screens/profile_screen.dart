@@ -12,6 +12,7 @@ import "package:gharsa/core/widgets/custom_app_bar.dart";
 import "package:gharsa/core/widgets/custom_app_bar_with_no_leading.dart";
 import "package:gharsa/core/widgets/custom_feedback_dialog.dart";
 import "package:gharsa/core/widgets/custom_text_field.dart";
+import "package:gharsa/core/widgets/logout_confirmation_dialog.dart";
 import "package:gharsa/core/widgets/profile_avatar.dart";
 import "package:image_picker/image_picker.dart";
 
@@ -85,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: .stretch,
           children: [
             Center(
               child: GestureDetector(
@@ -97,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         imagePath.trim().isNotEmpty &&
                         File(imagePath).existsSync();
                     return Stack(
-                      clipBehavior: Clip.none,
+                      clipBehavior: .none,
                       children: [
                         ProfileAvatar(radius: 54.r),
                         Positioned(
@@ -105,11 +106,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           right: 0,
                           child: Container(
                             width: 34.w,
-                            height: 34.w,
+                            height: 34.h,
                             decoration: BoxDecoration(
                               color: AppColors.white,
-                              shape: BoxShape.circle,
-                              border: Border.all(
+                              shape: .circle,
+                              border: .all(
                                 color: AppColors.primaryColor,
                                 width: 1.5,
                               ),
@@ -139,7 +140,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             verticalSpace(14),
             Text(
               displayName,
-              textAlign: TextAlign.center,
+              textAlign: .center,
               style: TextStyle(
                 fontFamily: AppFonts.cairo,
                 fontSize: 18.sp,
@@ -181,6 +182,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
               readOnly: true,
               enabled: false,
             ),
+            verticalSpace(32),
+            OutlinedButton.icon(
+              onPressed: () => showLogoutConfirmationDialog(context),
+              icon: Icon(
+                CupertinoIcons.square_arrow_left,
+                color: AppColors.error,
+                size: 20.sp,
+              ),
+              label: Text(
+                "تسجيل الخروج",
+                style: TextStyle(
+                  fontFamily: AppFonts.cairo,
+                  fontSize: 15.sp,
+                  fontWeight: FontWeightHelper.bold,
+                  color: AppColors.error,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                minimumSize: Size.fromHeight(52.h),
+                backgroundColor: AppColors.error.withValues(alpha: 0.08),
+                side: BorderSide(color: AppColors.error.withValues(alpha: 0.4)),
+                shape: RoundedRectangleBorder(borderRadius: .circular(14.r)),
+              ),
+            ),
             verticalSpace(100),
           ],
         ),
@@ -188,3 +213,4 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
+// 216

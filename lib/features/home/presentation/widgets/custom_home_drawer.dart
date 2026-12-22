@@ -10,6 +10,7 @@ import "package:gharsa/core/theming/app_colors.dart";
 import "package:gharsa/core/theming/app_fonts.dart";
 import "package:gharsa/core/theming/font_weight_helper.dart";
 import "package:gharsa/core/widgets/custom_feedback_dialog.dart";
+import "package:gharsa/core/widgets/logout_confirmation_dialog.dart";
 import "package:gharsa/core/widgets/profile_avatar.dart";
 import "package:gharsa/features/root/cubit/root_cubit.dart";
 import "package:url_launcher/url_launcher.dart";
@@ -238,27 +239,13 @@ class CustomHomeDrawer extends StatelessWidget {
                 title: "تسجيل الخروج",
                 iconColor: AppColors.error,
                 textColor: AppColors.error,
-                onTap: () async {
+                onTap: () {
                   final rootContext = Navigator.of(
                     context,
                     rootNavigator: true,
                   ).context;
-                  await SessionHelper.clearSession();
-                  if (!context.mounted) return;
                   context.pop();
-                  if (!rootContext.mounted) return;
-                  showFeedbackDialog(
-                    rootContext,
-                    icon: CupertinoIcons.square_arrow_left,
-                    color: AppColors.primaryColor,
-                    title: "تم تسجيل الخروج",
-                    message: "تم تسجيل الخروج بنجاح",
-                    onFinish: () {
-                      if (rootContext.mounted) {
-                        rootContext.pushNamedAndRemoveAll(Routes.loginScreen);
-                      }
-                    },
-                  );
+                  showLogoutConfirmationDialog(rootContext);
                 },
               ),
             ],
