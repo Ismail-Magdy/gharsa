@@ -1,6 +1,6 @@
 # Gharsa
 
-<img width="1412" height="667" alt="Gharsa" src="https://github.com/user-attachments/assets/7b9464b1-74c6-4cce-a528-7c4e9d44b355" />
+<img width="1920" height="1080" alt="gharsa-cover" src="https://github.com/user-attachments/assets/6821c2d3-9692-47f3-add4-dcca548854a4" />
 
 Gharsa is an Arabic, right-to-left fresh-produce e-commerce app built with Flutter. It lets users browse groceries and organic produce, save favorites, and place orders through a clean, minimal interface.
 
